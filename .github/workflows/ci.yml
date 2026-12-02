@@ -7,27 +7,57 @@ on:
     branches: [ main, master ]
 
 jobs:
-  build-and-test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ windows-latest, ubuntu-latest ]
-    runs-on: ${{ matrix.os }}
-
+  verify-registry-and-docs:
+    name: Verify Registry SHA-256 & Public Docs
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          dotnet-version: '10.0.x'
+          python-version: '3.12'
 
-      - name: Restore dependencies
-        run: dotnet restore VortiLuma.sln
+      - name: Validate registry JSON, SHA256SUMS.txt & SEO files
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, sys
 
-      - name: Build (Release)
-        run: dotnet build VortiLuma.sln -c Release --no-restore
+          root = pathlib.Path(".")
+          required = [
+              "README.md", "README_ES.md", "LICENSE", "SECURITY.md",
+              "docs/index.html", "docs/robots.txt", "docs/sitemap.xml",
+              "registry/SHA256SUMS.txt", "registry/index.json",
+          ]
+          for rel in required:
+              if not (root / rel).is_file():
+                  print(f"Missing required file: {rel}", file=sys.stderr)
+                  sys.exit(1)
 
-      - name: Test (Release)
-        run: dotnet test VortiLuma.sln -c Release --no-build --verbosity normal
+          json_count = 0
+          for jp in sorted((root / "registry").rglob("*.json")):
+              json.loads(jp.read_text(encoding="utf-8"))
+              json_count += 1
+
+          sums_lines = [
+              ln.strip() for ln in (root / "registry/SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
+              if ln.strip()
+          ]
+          for ln in sums_lines:
+              parts = ln.split(None, 1)
+              if len(parts) != 2:
+                  print(f"Malformed SHA256SUMS line: {ln}", file=sys.stderr)
+                  sys.exit(1)
+              expected_hash, rel_path = parts[0].lower(), parts[1].lstrip("*").strip()
+              target = root / "registry" / rel_path
+              if not target.is_file():
+                  print(f"Missing registry file: {target}", file=sys.stderr)
+                  sys.exit(1)
+              actual_hash = hashlib.sha256(target.read_bytes()).hexdigest().lower()
+              if actual_hash != expected_hash:
+                  print(f"Hash mismatch for {rel_path}: {actual_hash} != {expected_hash}", file=sys.stderr)
+                  sys.exit(1)
+
+          print(f"Verified {json_count} JSON files and {len(sums_lines)} SHA-256 registry entries.")
+          PY
