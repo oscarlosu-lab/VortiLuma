@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedUtc": "2026-12-02T03:20:36.3724186+00:00",
+  "updatedUtc": "2026-12-02T03:25:28.6542572+00:00",
   "packs": [
     {
       "id": "asrock",
@@ -8,7 +8,7 @@
         "0X26CE"
       ],
       "file": "packs/asrock.json",
-      "sha256": "367a8d1cb7f4969b55353e4f4c5d2234340a6d1cd4f49a281f8168508f2383c9",
+      "sha256": "3b57ccb05c601f6ceafe8cdaf5bbab79402b4fc253ca14e2666cae35a50faaec",
       "deviceCount": 1
     },
     {
@@ -17,7 +17,7 @@
         "0X0B05"
       ],
       "file": "packs/asus.json",
-      "sha256": "b0313319facdb4b8395b33eea2b68ac9a0921eaa3fa1d99fa2045b476fb4cf79",
+      "sha256": "2418c51e05176ef09b145da68f6a41e2b4a432550a0e50e9abf764726a92e8ee",
       "deviceCount": 15
     },
     {
@@ -26,7 +26,7 @@
         "0X1B1C"
       ],
       "file": "packs/corsair.json",
-      "sha256": "490cfa40041d7879c0cf05c790e0185f81a5fe83cbbfde130fd3d55832cc30d3",
+      "sha256": "9b1867721bac08a5bee5c0ac9cf236c69f5ccab61aeace85d7e0df7095a1be6d",
       "deviceCount": 37
     },
     {
@@ -35,7 +35,7 @@
         "0X048D"
       ],
       "file": "packs/gigabyte.json",
-      "sha256": "7fa850d284ff370aa17f87fbf9c2839831be7afcbb6a2775d628a094aaf747af",
+      "sha256": "42f678edd8e8d83794930e1dab3a2c111013c412acb3f8f7bab9d36186dd7dad",
       "deviceCount": 5
     },
     {
@@ -44,7 +44,7 @@
         "0X320F"
       ],
       "file": "packs/glorious.json",
-      "sha256": "f913bda0457d5ac5659138329076ce8cb908d440977e8aaea920ca3f176a4f1d",
+      "sha256": "871d484905946e388550b94a9846efd582e88aaedd578027bd67bd3d1db28fc0",
       "deviceCount": 1
     },
     {
@@ -54,7 +54,7 @@
         "0X0951"
       ],
       "file": "packs/hyperx.json",
-      "sha256": "e2e8d1403c53e38826d20304f28a754364e9524edd7b902496212a1cae596a97",
+      "sha256": "6937a58e954d326c1a72a0e16e5731061de7002995864207de201a892b7e4ec8",
       "deviceCount": 12
     },
     {
@@ -63,7 +63,7 @@
         "0X30FA"
       ],
       "file": "packs/instant.json",
-      "sha256": "5d9da2992fd1c91632a373bec3bf9479b99fc01421895604098e923312020185",
+      "sha256": "8c10f2db24697691f35f615240e4af281591a5f32dc5f44e3f44b2ceaf285e98",
       "deviceCount": 6
     },
     {
@@ -72,7 +72,7 @@
         "0X3434"
       ],
       "file": "packs/keychron.json",
-      "sha256": "8bb6e34a7a562561b6e11a323ef5284e5ba4c9ec4962891b132321c63d0da6df",
+      "sha256": "8fa198f642a268fa713b10437534e85202e7fb1467b35ceda7f6bc07ee8736de",
       "deviceCount": 3
     },
     {
@@ -81,7 +81,7 @@
         "0X0CF2"
       ],
       "file": "packs/lian-li.json",
-      "sha256": "d0c56afabc3ce677269ea25af2e7aed2aa4f417b8c9c386d42d1e7407737d3e1",
+      "sha256": "3001bea2a1b7cd32e9f049374b561bcf82aadc420c572d876f4b654094ac4412",
       "deviceCount": 9
     },
     {
@@ -90,7 +90,7 @@
         "0X046D"
       ],
       "file": "packs/logitech.json",
-      "sha256": "1d4fffbb8a238cb75d23e320c51897cc987bb4838b923486a05c362f74ea6b80",
+      "sha256": "bfbac83ea90a013780a9be9f733fa6cfb345c17bf5599f8a43c8ec0a914b0f8d",
       "deviceCount": 35
     },
     {
@@ -99,7 +99,7 @@
         "0X045E"
       ],
       "file": "packs/microsoft.json",
-      "sha256": "758b6022e1d8d82f3951ed75047a02a8fb847eeeed8efefe2a62b5ba1db34747",
+      "sha256": "f56d81502fc0360cc1897ffbac15a7b753b162308ae4bedbd08e5676177e7f81",
       "deviceCount": 1
     },
     {
@@ -109,7 +109,7 @@
         "0X1462"
       ],
       "file": "packs/msi.json",
-      "sha256": "1681bc9ca02df24b6a94d89abe8068c5edf71f34aba3f5632d30f74ed89c5003",
+      "sha256": "d51dd75810fa38d47f60df7c59f5b7f971644cbf386ca1a5837b080c2a2f8ff4",
       "deviceCount": 39
     },
     {
@@ -118,7 +118,7 @@
         "0X1E71"
       ],
       "file": "packs/nzxt.json",
-      "sha256": "06dd997f8c84752f35c4610b7824d09772aad28c3539c3c5912fa136b1fd377a",
+      "sha256": "c6ee068254442b81588b74fabe3cf45cf66a844e9c0f04c5b26f0348ca9118c5",
       "deviceCount": 14
     },
     {
@@ -127,7 +127,7 @@
         "0X1532"
       ],
       "file": "packs/razer.json",
-      "sha256": "6175f27212ac70ecb84af9696cddaf7b913050194eeab381d92127c9a8e11486",
+      "sha256": "e1987a4fefe8e4f0ee12d91b28eac0999812be25de4ecea6b42990d9639e5ab1",
       "deviceCount": 64
     },
     {
@@ -136,7 +136,7 @@
         "0X1038"
       ],
       "file": "packs/steelseries.json",
-      "sha256": "6966e8ef25777429c02b5ed59096c4a65e0c49929480621ef36ae171b27e4f5e",
+      "sha256": "215a7274a8f8676f6b4de441ee2d4da01146c2af95fc7d4be4297d12905c526b",
       "deviceCount": 23
     },
     {
@@ -145,7 +145,7 @@
         "0X31E3"
       ],
       "file": "packs/wooting.json",
-      "sha256": "305276d47327f27a2e0c464c98d142d155df9ed0afc808d11a619a938aa0fd94",
+      "sha256": "9acad5f15afbc5751290ac199d551f7ef76f7965bbcddaa4dfd0a591be61d8a7",
       "deviceCount": 4
     }
   ]
