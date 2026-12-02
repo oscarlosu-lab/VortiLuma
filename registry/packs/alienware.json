@@ -1,0 +1,46 @@
+[
+  {
+    "vendor": "Alienware",
+    "model": "Alienware 15 R3",
+    "vendorIdHex": "0x187C",
+    "productIdHex": "0x0530",
+    "family": "Alienware",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Alienware",
+    "model": "Alienware AW3423DW",
+    "vendorIdHex": "0x187C",
+    "productIdHex": "0x100B",
+    "family": "Alienware",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Alienware",
+    "model": "Alienware AW3821DW",
+    "vendorIdHex": "0x187C",
+    "productIdHex": "0x1008",
+    "family": "Alienware",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Alienware",
+    "model": "Alienware AW558",
+    "vendorIdHex": "0x04CA",
+    "productIdHex": "0x00A5",
+    "family": "Alienware",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "Rama Works",
+    "model": "Rama Works M65-B",
+    "vendorIdHex": "0x5241",
+    "productIdHex": "0x065B",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

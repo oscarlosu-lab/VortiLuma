@@ -105,5 +105,116 @@
     "ledCount": 26,
     "channels": 4,
     "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "LianLi L-Connect 3 Strimer Controller",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA200",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Deepcool Keyboard",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0xB23C",
+    "family": "AioCoolingHub",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Fantech board",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0xC345",
+    "family": "AioCoolingHub",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Galahad II LCD",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x7395",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Galahad II Trinity",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x7373",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li HydroShift II OLED Curve LED",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x8051",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Universal Screen 8.8 LED",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x8050",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Nuvoton Device",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x7372",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Nuvoton Device",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0xA0F8",
+    "family": "AioCoolingHub",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "ViewSonic XG270",
+    "vendorIdHex": "0x0416",
+    "productIdHex": "0x5020",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
   }
 ]

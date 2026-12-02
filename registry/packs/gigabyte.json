@@ -53,5 +53,93 @@
     "shape": "LinearStrip",
     "ledCount": 30,
     "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte Aorus ATC800",
+    "vendorIdHex": "0x1044",
+    "productIdHex": "0x7A42",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte Aorus Liquid Cooler 360",
+    "vendorIdHex": "0x1044",
+    "productIdHex": "0x7A46",
+    "family": "GigabyteFusion2",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Lenovo Legion 5 Pro Keyboard",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0xC975",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Lenovo Legion 5 Pro Keyboard",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0xC965",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Lenovo Legion 5 Pro Keyboard",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0xC955",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte Aorus Waterforce X I",
+    "vendorIdHex": "0x1044",
+    "productIdHex": "0x7A4D",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Lenovo Legion 7",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0xC968",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte Aorus Waterforce X II",
+    "vendorIdHex": "0x0414",
+    "productIdHex": "0x7A5E",
+    "family": "AioCoolingHub",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
   }
 ]

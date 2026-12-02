@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "DREVO",
+    "model": "DREVO BladeMaster TE 88K",
+    "vendorIdHex": "0x1A2C",
+    "productIdHex": "0xB58F",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

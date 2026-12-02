@@ -9,5 +9,16 @@
     "shape": "LinearStrip",
     "ledCount": 30,
     "channels": 2
+  },
+  {
+    "vendor": "ASRock",
+    "model": "Asrock Monitor Controller",
+    "vendorIdHex": "0x26CE",
+    "productIdHex": "0x01C4",
+    "family": "AsrockPolychrome",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
   }
 ]

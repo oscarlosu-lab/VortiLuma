@@ -399,5 +399,170 @@
     "shape": "SinglePoint",
     "ledCount": 2,
     "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G19",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC229",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G600 Mouse",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC24A",
+    "family": "LogitechHidpp",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G410 Atlas Spectrum",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC330",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G413",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC33A",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G633 Headset",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0x0A5C",
+    "family": "LogitechHidpp",
+    "deviceType": "Headset",
+    "shape": "SinglePoint",
+    "ledCount": 2,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G733 Headset",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0x0AFE",
+    "family": "LogitechHidpp",
+    "deviceType": "Headset",
+    "shape": "SinglePoint",
+    "ledCount": 2,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G810",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC331",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G810",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC337",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G910",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC335",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G910",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC32B",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G933 Artemis Headset",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0x0A5B",
+    "family": "LogitechHidpp",
+    "deviceType": "Headset",
+    "shape": "SinglePoint",
+    "ledCount": 2,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G935 Lightsync Headset",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0x0A87",
+    "family": "LogitechHidpp",
+    "deviceType": "Headset",
+    "shape": "SinglePoint",
+    "ledCount": 2,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech G13",
+    "vendorIdHex": "0x046D",
+    "productIdHex": "0xC21C",
+    "family": "LogitechHidpp",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech X56 H.O.T.A.S. Stick",
+    "vendorIdHex": "0x0738",
+    "productIdHex": "0x2221",
+    "family": "LogitechHotas",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Logitech",
+    "model": "Logitech X56 H.O.T.A.S. Throttle",
+    "vendorIdHex": "0x0738",
+    "productIdHex": "0xA221",
+    "family": "LogitechHotas",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
   }
 ]

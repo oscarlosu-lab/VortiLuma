@@ -1,0 +1,54 @@
+[
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer Farbwerk 360",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF010",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true,
+    "hasTempSensors": true
+  },
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer Farbwerk Nano",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF00F",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true,
+    "hasTempSensors": true
+  },
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer D5 Next",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF00E",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true,
+    "hasTempSensors": true
+  },
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer High Flow Next",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF012",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true,
+    "hasTempSensors": true
+  }
+]

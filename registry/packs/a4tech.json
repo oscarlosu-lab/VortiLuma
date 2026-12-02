@@ -1,0 +1,35 @@
+[
+  {
+    "vendor": "A4Tech",
+    "model": "Bloody A70x",
+    "vendorIdHex": "0x09DA",
+    "productIdHex": "0x1CCA",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "A4Tech",
+    "model": "Bloody A70x",
+    "vendorIdHex": "0x09DA",
+    "productIdHex": "0x11A1",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "A4Tech",
+    "model": "Bloody A70x",
+    "vendorIdHex": "0x09DA",
+    "productIdHex": "0x7452",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

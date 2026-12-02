@@ -1,0 +1,46 @@
+[
+  {
+    "vendor": "Mountain",
+    "model": "Mountain Everest 60 Keyboard",
+    "vendorIdHex": "0x3282",
+    "productIdHex": "0x0005",
+    "family": "MountainHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Mountain",
+    "model": "Mountain Everest Max Keyboard",
+    "vendorIdHex": "0x3282",
+    "productIdHex": "0x0001",
+    "family": "MountainHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Mountain",
+    "model": "Mountain Macropad",
+    "vendorIdHex": "0x3282",
+    "productIdHex": "0x0008",
+    "family": "MountainHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Mountain",
+    "model": "Mountain Makalu 67",
+    "vendorIdHex": "0x3282",
+    "productIdHex": "0x0003",
+    "family": "MountainHid",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  }
+]

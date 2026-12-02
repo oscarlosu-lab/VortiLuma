@@ -50,5 +50,126 @@
     "channels": 1,
     "matrixWidth": 17,
     "matrixHeight": 6
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting One Keyboard",
+    "vendorIdHex": "0x03EB",
+    "productIdHex": "0xFF01",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1230",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 60 HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1300",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 60 HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1302",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 60 HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1322",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 80 HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1400",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 80 HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1402",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1221",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1222",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1231",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1232",
+    "family": "Wooting",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
   }
 ]

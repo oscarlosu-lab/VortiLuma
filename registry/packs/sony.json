@@ -1,0 +1,35 @@
+[
+  {
+    "vendor": "Sony",
+    "model": "Sony Dualshock 4",
+    "vendorIdHex": "0x054C",
+    "productIdHex": "0x05C4",
+    "family": "SonyDualSense",
+    "deviceType": "Gamepad",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Sony",
+    "model": "Sony Dualshock 4",
+    "vendorIdHex": "0x054C",
+    "productIdHex": "0x09CC",
+    "family": "SonyDualSense",
+    "deviceType": "Gamepad",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Sony",
+    "model": "Sony Dualsense Controller",
+    "vendorIdHex": "0x054C",
+    "productIdHex": "0x0CE6",
+    "family": "SonyDualSense",
+    "deviceType": "Gamepad",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "vendor": "EVGA",
+    "model": "EVGA X15 Mouse",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x2415",
+    "family": "EvgaHid",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "EVGA",
+    "model": "EVGA X17 Mouse",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x240D",
+    "family": "EvgaHid",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "EVGA",
+    "model": "EVGA Z15 Keyboard",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x260E",
+    "family": "EvgaHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "EVGA",
+    "model": "EVGA Z15 Keyboard",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x2608",
+    "family": "EvgaHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "EVGA",
+    "model": "EVGA Z20 Keyboard",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x2610",
+    "family": "EvgaHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "EVGA",
+    "model": "EVGA Z20 Keyboard",
+    "vendorIdHex": "0x3842",
+    "productIdHex": "0x260A",
+    "family": "EvgaHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

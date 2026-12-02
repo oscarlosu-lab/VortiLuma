@@ -1,0 +1,24 @@
+[
+  {
+    "vendor": "Dareu",
+    "model": "BY Tech Device",
+    "vendorIdHex": "0x372E",
+    "productIdHex": "0x103E",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Dareu",
+    "model": "Dareu Cool68",
+    "vendorIdHex": "0x372E",
+    "productIdHex": "0x1083",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

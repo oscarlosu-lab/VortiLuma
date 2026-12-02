@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "Antec",
+    "model": "Antec Vortex View 360",
+    "vendorIdHex": "0x2433",
+    "productIdHex": "0xA100",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

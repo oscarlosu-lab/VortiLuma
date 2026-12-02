@@ -1,0 +1,123 @@
+[
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach AIMO Pad Wide",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5026",
+    "family": "TurtleBeach",
+    "deviceType": "Mousemat",
+    "shape": "LinearStrip",
+    "ledCount": 15,
+    "channels": 1
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Command Series KB7",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5038",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Kone II",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5008",
+    "family": "TurtleBeach",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Kone XP Air Dock",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5019",
+    "family": "TurtleBeach",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Kone XP Air",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5017",
+    "family": "TurtleBeach",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Kone XP Air",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5015",
+    "family": "TurtleBeach",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Vulcan II",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x501B",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Vulcan II MAX",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x501C",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Vulcan II Mini Air",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x501E",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Vulcan II Mini Air",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5021",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Turtle Beach",
+    "model": "Turtle Beach Vulcan TKL",
+    "vendorIdHex": "0x10F5",
+    "productIdHex": "0x5023",
+    "family": "TurtleBeach",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

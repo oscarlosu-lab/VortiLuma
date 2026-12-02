@@ -1,0 +1,14 @@
+[
+  {
+    "vendor": "Arctic",
+    "model": "Arctic Fan Controller",
+    "vendorIdHex": "0x3904",
+    "productIdHex": "0xF001",
+    "family": "ArcticFanHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 10,
+    "hasFans": true
+  }
+]

@@ -1,66 +1,207 @@
 {
   "schemaVersion": 1,
-  "updatedUtc": "2026-12-02T03:25:28.6542572+00:00",
+  "updatedUtc": "2026-12-02T11:32:37.1576865+00:00",
   "packs": [
+    {
+      "id": "a4tech",
+      "vendorIdsHex": [
+        "0x09DA"
+      ],
+      "file": "packs/a4tech.json",
+      "sha256": "1712c83a5e02d18ab950bb585231158270a4b4e2fb46bc66211a4fd9adc62878",
+      "deviceCount": 3
+    },
+    {
+      "id": "alienware",
+      "vendorIdsHex": [
+        "0x04CA",
+        "0x187C"
+      ],
+      "file": "packs/alienware.json",
+      "sha256": "b2afbc8a9dda6d504fcfad5f1aac967a86bd0edb77cfd9beb3b2b735dd48bf5b",
+      "deviceCount": 4
+    },
+    {
+      "id": "anne-pro",
+      "vendorIdsHex": [
+        "0x04D9",
+        "0x3311"
+      ],
+      "file": "packs/anne-pro.json",
+      "sha256": "21d777fc259f7faeb15da2251402e2604c0d07d730c2333fa37a3a22d0872fd7",
+      "deviceCount": 3
+    },
+    {
+      "id": "antec",
+      "vendorIdsHex": [
+        "0x2433"
+      ],
+      "file": "packs/antec.json",
+      "sha256": "9feeee065c0d06c77d33c8369353a799908651390f1c480c6cc8c17ee61e17a0",
+      "deviceCount": 1
+    },
+    {
+      "id": "aqua-computer",
+      "vendorIdsHex": [
+        "0x0C70"
+      ],
+      "file": "packs/aqua-computer.json",
+      "sha256": "29a4736834e067ec12352fde39587cae833b5d71b8b06c8926f9118aca4458b5",
+      "deviceCount": 4
+    },
+    {
+      "id": "arctic",
+      "vendorIdsHex": [
+        "0x3904"
+      ],
+      "file": "packs/arctic.json",
+      "sha256": "c76c04a5796669c6ebb1bc8cd8db436b5837ffc3a0f824da63ca6fbba71cbe5e",
+      "deviceCount": 1
+    },
     {
       "id": "asrock",
       "vendorIdsHex": [
-        "0X26CE"
+        "0x26CE"
       ],
       "file": "packs/asrock.json",
-      "sha256": "3b57ccb05c601f6ceafe8cdaf5bbab79402b4fc253ca14e2666cae35a50faaec",
-      "deviceCount": 1
+      "sha256": "ef7de7f0c0f2badcd721dbfe42bd6830bb49cd58fdffb391810dc8eceeb568ab",
+      "deviceCount": 2
     },
     {
       "id": "asus",
       "vendorIdsHex": [
-        "0X0B05"
+        "0x0B05"
       ],
       "file": "packs/asus.json",
-      "sha256": "2418c51e05176ef09b145da68f6a41e2b4a432550a0e50e9abf764726a92e8ee",
-      "deviceCount": 15
+      "sha256": "f0447d8dd771d3d6f43e8f94e98cd6c26cb8ebd025d756ed7a1daf03fe47c24e",
+      "deviceCount": 109
+    },
+    {
+      "id": "cooler-master",
+      "vendorIdsHex": [
+        "0x2516"
+      ],
+      "file": "packs/cooler-master.json",
+      "sha256": "7d30c5f3428d6dee41e5082e7912abdfda5a76eb3843ef397b6bed98ffa7ad1f",
+      "deviceCount": 30
     },
     {
       "id": "corsair",
       "vendorIdsHex": [
-        "0X1B1C"
+        "0x1B1C"
       ],
       "file": "packs/corsair.json",
-      "sha256": "9b1867721bac08a5bee5c0ac9cf236c69f5ccab61aeace85d7e0df7095a1be6d",
-      "deviceCount": 37
+      "sha256": "1f3182b827da5bbfc1d31bd71bc3c0a35d8156d7e5fcb5a19b6aab3ceb66c591",
+      "deviceCount": 197
+    },
+    {
+      "id": "creative",
+      "vendorIdsHex": [
+        "0x041E"
+      ],
+      "file": "packs/creative.json",
+      "sha256": "4aee631b64c7feb3d587efb5d83888fd85152850595ea1cf0f7e2ed05616cbe8",
+      "deviceCount": 1
+    },
+    {
+      "id": "dareu",
+      "vendorIdsHex": [
+        "0x372E"
+      ],
+      "file": "packs/dareu.json",
+      "sha256": "b1187ceff89dc893f0aed2e526ec0d622070a9c8216e8baf7d669d528d354ea2",
+      "deviceCount": 2
+    },
+    {
+      "id": "drevo",
+      "vendorIdsHex": [
+        "0x1A2C"
+      ],
+      "file": "packs/drevo.json",
+      "sha256": "773ec5f688275d61f41f40efeb9979728ef3956922e88954857df6aac63445fa",
+      "deviceCount": 1
+    },
+    {
+      "id": "drgb",
+      "vendorIdsHex": [
+        "0x2023",
+        "0x2486"
+      ],
+      "file": "packs/drgb.json",
+      "sha256": "a70134e51f34db14641dc653851e477b7d6b58523e837d0cf8e88399a8983673",
+      "deviceCount": 23
+    },
+    {
+      "id": "elgato",
+      "vendorIdsHex": [
+        "0x0FD9"
+      ],
+      "file": "packs/elgato.json",
+      "sha256": "6cd97c3123ff067a779d773129153d920854e15f7bbb5d400deefc6fe7f15de9",
+      "deviceCount": 4
+    },
+    {
+      "id": "evga",
+      "vendorIdsHex": [
+        "0x3842"
+      ],
+      "file": "packs/evga.json",
+      "sha256": "25d8afc00948130f5de29d222c80b32df90ff264bb44c38ddef7e8464ed3bf94",
+      "deviceCount": 6
+    },
+    {
+      "id": "fnatic",
+      "vendorIdsHex": [
+        "0x2F0E"
+      ],
+      "file": "packs/fnatic.json",
+      "sha256": "bd6e799e8b34e47fa95d4832be30615043a2ba4f356336d300de414f96ac8834",
+      "deviceCount": 4
     },
     {
       "id": "gigabyte",
       "vendorIdsHex": [
-        "0X048D"
+        "0x0414",
+        "0x048D",
+        "0x1044"
       ],
       "file": "packs/gigabyte.json",
-      "sha256": "42f678edd8e8d83794930e1dab3a2c111013c412acb3f8f7bab9d36186dd7dad",
-      "deviceCount": 5
+      "sha256": "9bdcca4438575385d4c6374935ec6897c4fda0dfa7dfcdb9d5053a453160ec55",
+      "deviceCount": 13
     },
     {
       "id": "glorious",
       "vendorIdsHex": [
-        "0X320F"
+        "0x258A",
+        "0x320F"
       ],
       "file": "packs/glorious.json",
-      "sha256": "871d484905946e388550b94a9846efd582e88aaedd578027bd67bd3d1db28fc0",
-      "deviceCount": 1
+      "sha256": "fa2f36f983e9bc7e8905960aaa3f90ab922fe866a853b774a27b5392bd4ebf55",
+      "deviceCount": 42
     },
     {
       "id": "hyperx",
       "vendorIdsHex": [
-        "0X03F0",
-        "0X0951"
+        "0x03F0",
+        "0x0951"
       ],
       "file": "packs/hyperx.json",
-      "sha256": "6937a58e954d326c1a72a0e16e5731061de7002995864207de201a892b7e4ec8",
-      "deviceCount": 12
+      "sha256": "9eb7a653bc8f46e1e521080c491f67be00cf625b13c3933a5bcb0eb7011e1f74",
+      "deviceCount": 46
+    },
+    {
+      "id": "hyte",
+      "vendorIdsHex": [
+        "0x3402"
+      ],
+      "file": "packs/hyte.json",
+      "sha256": "6249e6382f02ae1bcfbea2f92dd4de6c76bc30519de1ad3fd63a0205f2874911",
+      "deviceCount": 3
     },
     {
       "id": "instant",
       "vendorIdsHex": [
-        "0X30FA"
+        "0x30FA"
       ],
       "file": "packs/instant.json",
       "sha256": "8c10f2db24697691f35f615240e4af281591a5f32dc5f44e3f44b2ceaf285e98",
@@ -69,84 +210,249 @@
     {
       "id": "keychron",
       "vendorIdsHex": [
-        "0X3434"
+        "0x3434"
       ],
       "file": "packs/keychron.json",
       "sha256": "8fa198f642a268fa713b10437534e85202e7fb1467b35ceda7f6bc07ee8736de",
       "deviceCount": 3
     },
     {
+      "id": "lg",
+      "vendorIdsHex": [
+        "0x043E"
+      ],
+      "file": "packs/lg.json",
+      "sha256": "4bde5421577fc423ef50e0ff3e7e187bb5bb44a136f717bdc9bb1ee853aab2b9",
+      "deviceCount": 2
+    },
+    {
       "id": "lian-li",
       "vendorIdsHex": [
-        "0X0CF2"
+        "0x0416",
+        "0x0CF2"
       ],
       "file": "packs/lian-li.json",
-      "sha256": "3001bea2a1b7cd32e9f049374b561bcf82aadc420c572d876f4b654094ac4412",
-      "deviceCount": 9
+      "sha256": "2ce88e8825bd3c3468678b7ad4bd78d7993cd59eff5707255375ee069c19427c",
+      "deviceCount": 19
     },
     {
       "id": "logitech",
       "vendorIdsHex": [
-        "0X046D"
+        "0x046D",
+        "0x0738"
       ],
       "file": "packs/logitech.json",
-      "sha256": "bfbac83ea90a013780a9be9f733fa6cfb345c17bf5599f8a43c8ec0a914b0f8d",
-      "deviceCount": 35
+      "sha256": "4621d96435b5c78e990a49f0874f14b980eee9ad94b6b37c979102649462e78d",
+      "deviceCount": 50
     },
     {
       "id": "microsoft",
       "vendorIdsHex": [
-        "0X045E"
+        "0x045E"
       ],
       "file": "packs/microsoft.json",
       "sha256": "f56d81502fc0360cc1897ffbac15a7b753b162308ae4bedbd08e5676177e7f81",
       "deviceCount": 1
     },
     {
+      "id": "mountain",
+      "vendorIdsHex": [
+        "0x3282"
+      ],
+      "file": "packs/mountain.json",
+      "sha256": "33b1b6ade7d6c17b3ac2b7273fc1a722cf576a78bbd55d931bb3632b8ab72bc1",
+      "deviceCount": 4
+    },
+    {
       "id": "msi",
       "vendorIdsHex": [
-        "0X0DB0",
-        "0X1462"
+        "0x0DB0",
+        "0x1462",
+        "0x1770"
       ],
       "file": "packs/msi.json",
-      "sha256": "d51dd75810fa38d47f60df7c59f5b7f971644cbf386ca1a5837b080c2a2f8ff4",
-      "deviceCount": 39
+      "sha256": "e22416e2d0fb2e5b2634bf7851460cb1b9ba564eef2e51c5fcfe2692adc848d0",
+      "deviceCount": 48
+    },
+    {
+      "id": "nollie",
+      "vendorIdsHex": [
+        "0x16D2",
+        "0x16D5",
+        "0x3061"
+      ],
+      "file": "packs/nollie.json",
+      "sha256": "8a37a9e1858edccfa46782fdeef85e42e96983f35301eec738a8d1dc504dba49",
+      "deviceCount": 11
     },
     {
       "id": "nzxt",
       "vendorIdsHex": [
-        "0X1E71"
+        "0x1E71"
       ],
       "file": "packs/nzxt.json",
-      "sha256": "c6ee068254442b81588b74fabe3cf45cf66a844e9c0f04c5b26f0348ca9118c5",
-      "deviceCount": 14
+      "sha256": "1a5849e7d2024230d352aa30bf723226c3c4d728388a756e7586f6a4fb9330b3",
+      "deviceCount": 45
+    },
+    {
+      "id": "openrgb-pico",
+      "vendorIdsHex": [
+        "0x16D0"
+      ],
+      "file": "packs/openrgb-pico.json",
+      "sha256": "4d6b023efb322138aba593c8e391df3bd6111d454572a4b2751470dfbfcf2661",
+      "deviceCount": 9
+    },
+    {
+      "id": "patriot",
+      "vendorIdsHex": [
+        "0x260D"
+      ],
+      "file": "packs/patriot.json",
+      "sha256": "ea67c50bb563b0311d5769fc7627201ea5f53cd3e63ec17628d8602b95421a48",
+      "deviceCount": 1
+    },
+    {
+      "id": "qmk",
+      "vendorIdsHex": [
+        "0x0021",
+        "0x04D8",
+        "0x05AC",
+        "0x19F5",
+        "0x28E9",
+        "0x2E3C",
+        "0x308F",
+        "0x3151",
+        "0x3297",
+        "0x32AC",
+        "0x3384",
+        "0x342D",
+        "0x3434",
+        "0x3554",
+        "0x359B",
+        "0x362D",
+        "0x36B0",
+        "0x3710",
+        "0x373B",
+        "0x3A54",
+        "0x445A",
+        "0x4A16",
+        "0x4B42",
+        "0x4B50",
+        "0x4D4B",
+        "0x4D54",
+        "0x504B",
+        "0x5453",
+        "0x5842",
+        "0x586A",
+        "0x594D",
+        "0x6964",
+        "0xF2E7",
+        "0xFFFE"
+      ],
+      "file": "packs/qmk.json",
+      "sha256": "54d5fa9253295ab6b778e0215e54bf874bd62a209788a20f2d912db86fca721c",
+      "deviceCount": 201
+    },
+    {
+      "id": "rama-works",
+      "vendorIdsHex": [
+        "0x5241"
+      ],
+      "file": "packs/rama-works.json",
+      "sha256": "0d660a03bc047f13703aeb533f9721ea5e82d83059e56c1527f25a290dc643c3",
+      "deviceCount": 1
     },
     {
       "id": "razer",
       "vendorIdsHex": [
-        "0X1532"
+        "0x1532"
       ],
       "file": "packs/razer.json",
-      "sha256": "e1987a4fefe8e4f0ee12d91b28eac0999812be25de4ecea6b42990d9639e5ab1",
-      "deviceCount": 64
+      "sha256": "a109552fbbfbaf7b26e9da539b34aee688c4db5805b015b519bbfcf037e7ba06",
+      "deviceCount": 195
+    },
+    {
+      "id": "roccat",
+      "vendorIdsHex": [
+        "0x1E7D"
+      ],
+      "file": "packs/roccat.json",
+      "sha256": "52e563362217ad1034c23f6f07ea4d13ed64fc45250295c47b956ea7c5391f96",
+      "deviceCount": 36
+    },
+    {
+      "id": "sony",
+      "vendorIdsHex": [
+        "0x054C"
+      ],
+      "file": "packs/sony.json",
+      "sha256": "fddee778b7384063c4bbce9d78740b9286a6300a86c41cbc339a011f5f4927e6",
+      "deviceCount": 3
+    },
+    {
+      "id": "speedlink",
+      "vendorIdsHex": [
+        "0x0C45"
+      ],
+      "file": "packs/speedlink.json",
+      "sha256": "3e2246cd77585e9363a7c2cbbf130d81a8e98aa215c9d55e99c2407beac0d2e5",
+      "deviceCount": 9
     },
     {
       "id": "steelseries",
       "vendorIdsHex": [
-        "0X1038"
+        "0x1038"
       ],
       "file": "packs/steelseries.json",
-      "sha256": "215a7274a8f8676f6b4de441ee2d4da01146c2af95fc7d4be4297d12905c526b",
-      "deviceCount": 23
+      "sha256": "3263583fb040db443f583235215a3ead1db54947eed01d2e41ef2c6c07ad65bc",
+      "deviceCount": 66
+    },
+    {
+      "id": "thermaltake",
+      "vendorIdsHex": [
+        "0x264A"
+      ],
+      "file": "packs/thermaltake.json",
+      "sha256": "769e3fb5a9fc762cc3712316505c25deb84e562452c1763dd23753099d446062",
+      "deviceCount": 40
+    },
+    {
+      "id": "turtle-beach",
+      "vendorIdsHex": [
+        "0x10F5"
+      ],
+      "file": "packs/turtle-beach.json",
+      "sha256": "40b7e582ddab8a39ecf2b404b886d646d7331d96573d79a6bef690a2b89c8b6b",
+      "deviceCount": 11
     },
     {
       "id": "wooting",
       "vendorIdsHex": [
-        "0X31E3"
+        "0x03EB",
+        "0x31E3"
       ],
       "file": "packs/wooting.json",
-      "sha256": "9acad5f15afbc5751290ac199d551f7ef76f7965bbcddaa4dfd0a591be61d8a7",
-      "deviceCount": 4
+      "sha256": "67a67e31eaeb380567581e81c1cb79fc3e24c0d541e6baea53977f8c9f21a84d",
+      "deviceCount": 15
+    },
+    {
+      "id": "xpg",
+      "vendorIdsHex": [
+        "0x125F"
+      ],
+      "file": "packs/xpg.json",
+      "sha256": "7dd84d328ab7781028d3a51e4d19dbd2e84e417fe317641443aa23c016983e88",
+      "deviceCount": 1
+    },
+    {
+      "id": "zalman",
+      "vendorIdsHex": [
+        "0x1C57"
+      ],
+      "file": "packs/zalman.json",
+      "sha256": "fa6d6d5b02e68383b68a0dacaf5c4332cb1da2d198f782fc094dceaf6c7b757b",
+      "deviceCount": 1
     }
   ]
 }

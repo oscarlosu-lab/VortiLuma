@@ -1,0 +1,101 @@
+[
+  {
+    "vendor": "Speedlink",
+    "model": "Speedlink ORIOS RGB Gaming Mouse",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x5F01",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 4,
+    "channels": 1
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "Speedlink ORIOS RGB Gaming Mousepad",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x763D",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Mousemat",
+    "shape": "LinearStrip",
+    "ledCount": 15,
+    "channels": 1
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "Speedlink ORIOS RGB Opto-Mech KB",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x763E",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x8006",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x8009",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x800A",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x8801",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0x80B1",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Speedlink",
+    "model": "SONIX Device",
+    "vendorIdHex": "0x0C45",
+    "productIdHex": "0xFEFE",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

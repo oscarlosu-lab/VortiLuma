@@ -427,5 +427,104 @@
     "shape": "LinearStrip",
     "ledCount": 30,
     "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "MSI Monitor Controller",
+    "vendorIdHex": "0x1462",
+    "productIdHex": "0x3FA4",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "MSI Mystic Light Controller (162 Byte)",
+    "vendorIdHex": "0x1462",
+    "productIdHex": "0x1720",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "MSI Mystic Light Controller (162 Byte)",
+    "vendorIdHex": "0x1462",
+    "productIdHex": "0x7B18",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "MSI Mystic Light Controller (162 Byte)",
+    "vendorIdHex": "0x1462",
+    "productIdHex": "0xB926",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "Vigor GK41 Dusk",
+    "vendorIdHex": "0x0DB0",
+    "productIdHex": "0x0B41",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "Vigor GK50 Elite",
+    "vendorIdHex": "0x0DB0",
+    "productIdHex": "0x0B5B",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "Vigor GK71 Sonic",
+    "vendorIdHex": "0x0DB0",
+    "productIdHex": "0x1958",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "Vigor GK71 Sonic",
+    "vendorIdHex": "0x0DB0",
+    "productIdHex": "0x0B7A",
+    "family": "MsiMysticLight",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "MSI",
+    "model": "MSI GS63 Keyboard",
+    "vendorIdHex": "0x1770",
+    "productIdHex": "0xFF00",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
   }
 ]

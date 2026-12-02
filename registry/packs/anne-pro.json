@@ -1,0 +1,35 @@
+[
+  {
+    "vendor": "Anne Pro",
+    "model": "Anne Pro 2",
+    "vendorIdHex": "0x3311",
+    "productIdHex": "0xA297",
+    "family": "AnnePro2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Anne Pro",
+    "model": "Anne Pro 2",
+    "vendorIdHex": "0x04D9",
+    "productIdHex": "0xA293",
+    "family": "AnnePro2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Anne Pro",
+    "model": "Anne Pro 2",
+    "vendorIdHex": "0x04D9",
+    "productIdHex": "0xA292",
+    "family": "AnnePro2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

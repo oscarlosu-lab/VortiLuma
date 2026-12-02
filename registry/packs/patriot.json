@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "Patriot",
+    "model": "Patriot Viper V380 Headset",
+    "vendorIdHex": "0x260D",
+    "productIdHex": "0x2002",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Headset",
+    "shape": "SinglePoint",
+    "ledCount": 2,
+    "channels": 1
+  }
+]

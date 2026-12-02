@@ -1,0 +1,24 @@
+[
+  {
+    "vendor": "LG",
+    "model": "LG UltraGear 27GN950",
+    "vendorIdHex": "0x043E",
+    "productIdHex": "0x9A8A",
+    "family": "LgUltraGear",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "LG",
+    "model": "LG UltraGear 38GL950G",
+    "vendorIdHex": "0x043E",
+    "productIdHex": "0x9A57",
+    "family": "LgUltraGear",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

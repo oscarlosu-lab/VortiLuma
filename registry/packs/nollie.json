@@ -1,0 +1,123 @@
+[
+  {
+    "vendor": "Nollie",
+    "model": "Nollie1",
+    "vendorIdHex": "0x16D2",
+    "productIdHex": "0x1F11",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie 8 v2",
+    "vendorIdHex": "0x16D2",
+    "productIdHex": "0x1F01",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie1 CDC Nos2.1",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x2A01",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie16v3",
+    "vendorIdHex": "0x3061",
+    "productIdHex": "0x4716",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie16v3",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x4716",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie16v3",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x2A16",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie32",
+    "vendorIdHex": "0x3061",
+    "productIdHex": "0x4714",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie32",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x4714",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie32",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x2A32",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Nollie8 CDC Nos2.1",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x2A08",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 8
+  },
+  {
+    "vendor": "Nollie",
+    "model": "Prism 8",
+    "vendorIdHex": "0x16D5",
+    "productIdHex": "0x1F01",
+    "family": "NollieArgb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "XPG",
+    "model": "XPG Summoner",
+    "vendorIdHex": "0x125F",
+    "productIdHex": "0x9418",
+    "family": "GenericPeripheralHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "vendor": "Elgato",
+    "model": "Elgato Streamdeck MKII",
+    "vendorIdHex": "0x0FD9",
+    "productIdHex": "0x0080",
+    "family": "ElgatoStreamDeck",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Elgato",
+    "model": "Elgato Streamdeck XL",
+    "vendorIdHex": "0x0FD9",
+    "productIdHex": "0x006C",
+    "family": "ElgatoStreamDeck",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Elgato",
+    "model": "Elgato Streamdeck",
+    "vendorIdHex": "0x0FD9",
+    "productIdHex": "0x006D",
+    "family": "ElgatoStreamDeck",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "Elgato",
+    "model": "Elgato Streamdeck",
+    "vendorIdHex": "0x0FD9",
+    "productIdHex": "0x0060",
+    "family": "ElgatoStreamDeck",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]

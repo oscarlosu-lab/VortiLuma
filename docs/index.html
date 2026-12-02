@@ -1,287 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <title>VortiLuma — Standalone 2D Spatial RGB &amp; Fan Studio</title>
-  <meta name="description" content="Free standalone 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux. 269+ USB/HUB devices, PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM control." />
-  <meta name="keywords" content="VortiLuma, OpenRGB alternative, FanControl alternative, 2D spatial RGB, ARGB control Windows Linux, PWM fan curve, PawnIO SMBus RAM, NVAPI GPU RGB, Corsair iCUE, Razer Chroma, Lian Li, NZXT, WLED, Avalonia" />
-  <meta name="author" content="oscarlosu-lab" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="theme-color" content="#080b10" />
-  <link rel="canonical" href="https://oscarlosu-lab.github.io/VortiLuma/" />
-  <link rel="alternate" hreflang="en" href="https://oscarlosu-lab.github.io/VortiLuma/" />
-  <link rel="alternate" hreflang="es" href="https://oscarlosu-lab.github.io/VortiLuma/" />
-  <link rel="alternate" hreflang="x-default" href="https://oscarlosu-lab.github.io/VortiLuma/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="VortiLuma" />
-  <meta property="og:url" content="https://oscarlosu-lab.github.io/VortiLuma/" />
-  <meta property="og:title" content="VortiLuma — Standalone 2D Spatial RGB &amp; Fan Studio" />
-  <meta property="og:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux — 269+ USB/HUB devices, PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM control." />
-  <meta property="og:image" content="https://oscarlosu-lab.github.io/VortiLuma/images/hero-banner.png" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="es_ES" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VortiLuma — Standalone 2D Spatial RGB &amp; Fan Studio" />
-  <meta name="twitter:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux — 269+ USB/HUB devices, PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM." />
-  <meta name="twitter:image" content="https://oscarlosu-lab.github.io/VortiLuma/images/hero-banner.png" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VortiLuma","softwareVersion":"2.0.0","operatingSystem":"Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","url":"https://oscarlosu-lab.github.io/VortiLuma/","downloadUrl":"https://github.com/oscarlosu-lab/VortiLuma/releases/latest","license":"https://github.com/oscarlosu-lab/VortiLuma/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"oscarlosu-lab","url":"https://github.com/oscarlosu-lab"},"description":"Universal 2D Spatial RGB & Fan Curve Control Studio for Windows and Linux."}
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VortiLuma — 2D Spatial RGB &amp; Fan Curve Control Studio</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
   <style>
     :root {
-      --bg: #080b10;
+      --bg: #0b0f17;
       --card: #121824;
       --border: #1e2638;
-      --cyan: #00f0ff;
-      --violet: #a855f7;
-      --text: #e6edf7;
+      --text: #e2e8f0;
       --muted: #94a3b8;
+      --accent: #00f0ff;
+      --purple: #a855f7;
+      --green: #3ee08f;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #16102b 0%, var(--bg) 55%);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 24px 56px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-    }
-
-    .lang-group {
-      display: flex;
-      gap: 8px;
-    }
-
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 8px; }
     .lang-btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--cyan);
-      cursor: pointer;
-      font-weight: 600;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
     }
-
-    .hero-banner {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
-      display: block;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 12px 0 42px;
-    }
-
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero { text-align: center; margin-bottom: 36px; }
+    .hero img.banner { width: 100%; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 22px; }
     .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--cyan);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(0,240,255,.12); color: var(--accent);
+      border: 1px solid rgba(0,240,255,.35); font-size: .85rem; font-weight: 600;
     }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-    }
-
-    .subtitle {
-      max-width: 760px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
+    h1 { font-size: 2.3rem; margin: 12px 0 8px; }
+    .sub { color: var(--muted); max-width: 780px; margin: 0 auto 22px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
-      padding: 12px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--card);
+      display: inline-block; padding: 11px 20px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; border: 1px solid var(--border);
     }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
-      color: #060910;
-      border: none;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin: 36px 0;
-    }
-
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--purple)); color: #05080f; border: none; }
+    .btn-secondary { background: var(--card); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-top: 28px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 16px; }
+    .shot-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .shot-card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .shot-card p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; text-align: center; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
     }
-
-    .card h3 {
-      color: var(--cyan);
-      margin-bottom: 8px;
-      font-size: 1.08rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
+    .card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .section { margin-top: 40px; }
     pre {
-      background: #0b0f18;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      overflow-x: auto;
-      color: #cbd5e1;
-      font-size: 0.9rem;
+      background: #070a10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; overflow-x: auto; color: var(--green); font-size: .88rem;
     }
-
-    footer {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
+    .dedication {
+      margin-top: 36px; padding: 18px; border-radius: 12px;
+      background: rgba(168,85,247,.08); border: 1px solid rgba(168,85,247,.3);
       text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
     }
-
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
+    footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); padding-top: 20px; }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
-
 <body>
-  <div class="container">
+  <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <img src="images/logo.png" alt="VortiLuma Logo" />
+        <img src="images/logo.png" alt="VortiLuma">
         <span>VortiLuma</span>
       </div>
-      <div class="lang-group">
-        <button class="lang-btn" onclick="setLang('es')">ES</button>
+      <div>
         <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('es')">ES</button>
       </div>
     </div>
 
-    <img class="hero-banner" src="images/hero-banner.png" alt="VortiLuma — 2D Spatial RGB &amp; Fan Studio" />
-
     <section class="hero">
-      <div class="badge" id="badge">v2.0.0 Universal • Windows &amp; Linux • Clean-Room Native</div>
-      <h1>VortiLuma Studio</h1>
-      <p class="subtitle" id="subtitle">
-        100% independent all-in-one RGB &amp; Fan Studio: 2D Spatial Canvas, Pulse ID, 269+ clean-room
-        HidSharp USB + Cooling Hubs, SHA-256 verified device registry, PawnIO SMBus RAM, NVAPI GPU I2C, and 7-curve PWM control.
+      <img class="banner" src="images/hero-banner.png" alt="VortiLuma Banner">
+      <div class="badge" id="badge">v2.1.0 Universal • Windows &amp; Linux • Clean-Room Native</div>
+      <h1>VortiLuma</h1>
+      <p class="sub" id="subtitle">
+        100% independent all-in-one RGB &amp; Fan Studio: 2D Spatial Canvas, 225 Component Geometries, 1,277 clean-room USB devices (40 families), Serial/CDC + 10 LAN protocols + Art-Net, OpenRGB v3 &amp; Chroma SDK servers, PawnIO SMBus, NVIDIA/AMD GPU I2C, and hardened 7-curve PWM control.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/oscarlosu-lab/VortiLuma/releases/latest" id="cta-dl">Download
-          Latest Release</a>
-        <a class="btn"
-          href="https://github.com/oscarlosu-lab/VortiLuma/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-        <a class="btn" href="https://github.com/oscarlosu-lab/VortiLuma/issues/new?template=hardware-fingerprint.yml" id="cta-hw">Request Hardware</a>
-        <a class="btn" href="https://github.com/oscarlosu-lab/VortiLuma">GitHub</a>
-        <a class="btn" href="https://ko-fi.com/oscarlosu">Ko-fi</a>
+      <div class="cta">
+        <a class="btn btn-primary" id="cta-dl" href="https://github.com/oscarlosu-lab/VortiLuma/releases/latest">Download Latest Release</a>
+        <a class="btn btn-secondary" id="cta-guide" href="https://github.com/oscarlosu-lab/VortiLuma/blob/main/docs/USER_GUIDE_EN.md">User Guide</a>
+        <a class="btn btn-secondary" id="cta-hw" href="https://github.com/oscarlosu-lab/VortiLuma/issues/new?template=hardware-fingerprint.yml">Request Hardware</a>
+        <a class="btn btn-secondary" href="https://ko-fi.com/oscarlosu">Ko-fi</a>
       </div>
     </section>
 
     <section class="grid">
       <div class="card">
         <h3 id="c1t">Universal Clean-Room Engine</h3>
-        <p id="c1d">269+ built-in USB devices + SHA-256 verified registry sync across ASUS, MSI, Gigabyte, ASRock,
-          Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, HID LampArray, RAM SMBus, and GPU I2C.</p>
+        <p id="c1d">1,277 built-in USB devices across 40 families + 45 SHA-256 verified registry/ packs covering ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, Wooting, QMK, LampArray, RAM/MB SMBus, and NVIDIA/AMD GPU I2C.</p>
       </div>
       <div class="card">
         <h3 id="c2t">2D Spatial Canvas &amp; Pulse ID</h3>
-        <p id="c2d">Place, rotate, scale, and split ARGB headers into individual components. Locate physical fans
-          instantly with Pulse ID or LED Chase.</p>
+        <p id="c2d">Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Locate physical hardware instantly with Pulse ID or LED Chase.</p>
       </div>
       <div class="card">
         <h3 id="c3t">Motherboard + GPU + USB Hub Fans</h3>
-        <p id="c3d">LibreHardwareMonitor/PawnIO + hwmon + Corsair/Lian Li/NZXT USB cooling hubs with 7 curves,
-          1-click Auto-Calibrate All, PANIC 100%, and BIOS failsafe.</p>
+        <p id="c3d">LibreHardwareMonitor/PawnIO + hwmon + USB cooling hubs with 7 hardened curves (per-tick memoization, directional hysteresis, PI anti-windup, 2-tick stall debounce), PANIC 100%, and BIOS failsafe.</p>
       </div>
       <div class="card">
-        <h3 id="c4t">Verified Registry &amp; Room RGB</h3>
-        <p id="c4d">Fingerprint-driven registry/ packs + 1-click Hardware Fingerprint export, Screen Ambience, WASAPI Audio FFT,
-          CS2/Dota 2 GSI, WLED, Govee LAN, DDP/E1.31, and 138/138 verified xUnit tests.</p>
+        <h3 id="c4t">SDK Servers, LAN &amp; Verification</h3>
+        <p id="c4d">OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), CSRF-hardened Webhook (:9089), 10 LAN protocols + Art-Net, Wireless Battery, LCD telemetry, and 192/192 verified xUnit tests.</p>
       </div>
     </section>
 
-    <section class="card" style="margin-bottom:28px;border-color:var(--cyan);">
-      <h3 id="ded-title">Special Dedication</h3>
-      <p id="ded-body">Dedicated to my friend and brother Blaserd, who inspired the original idea that brought VortiLuma
-        to life.</p>
+    <section class="section">
+      <h2 id="shotsTitle">Live Studio Screenshots</h2>
+      <div class="shots">
+        <div class="shot-card"><img src="images/screenshot-dashboard.png" alt="Studio Dashboard"><p id="s1">Studio Dashboard &amp; Live 60s Telemetry</p></div>
+        <div class="shot-card"><img src="images/screenshot-canvas.png" alt="2D Spatial RGB Canvas"><p id="s2">2D Spatial RGB Canvas &amp; 225 Component Geometries</p></div>
+        <div class="shot-card"><img src="images/screenshot-fans.png" alt="Fan Curve Studio"><p id="s3">Hardened 7-Curve Fan &amp; Pump Studio</p></div>
+        <div class="shot-card"><img src="images/screenshot-hardware.png" alt="Devices and Registry"><p id="s4">Universal Drivers &amp; SHA-256 Registry Sync</p></div>
+      </div>
     </section>
 
-    <section>
-      <h2 style="margin-bottom:12px;" id="build-title">Download &amp; Verify (SHA-256)</h2>
-      <pre># 1. Download VortiLuma-Setup-2.0.0-win-x64.exe &amp; SHA256SUMS.txt from GitHub Releases
-# 2. Verify checksum in PowerShell:
-Get-FileHash .\VortiLuma-Setup-2.0.0-win-x64.exe -Algorithm SHA256
+    <section class="dedication">
+      <strong id="dedTitle">Special Dedication</strong>
+      <p id="dedBody" style="margin:6px 0 0;color:var(--muted);">
+        Dedicated to my friend and brother <strong>Blaserd</strong>, who inspired the original idea that brought VortiLuma to life.
+      </p>
+    </section>
 
-# 3. Run the 1-click installer (zero-UAC autostart + signed PawnIO wizard):
-.\VortiLuma-Setup-2.0.0-win-x64.exe</pre>
+    <section class="section">
+      <h2 id="buildTitle">Download &amp; Verify (SHA-256)</h2>
+      <pre># 1. Download VortiLuma-Setup-2.1.0-win-x64.exe &amp; SHA256SUMS.txt from GitHub Releases
+# 2. Verify SHA-256 integrity
+Get-FileHash .\VortiLuma-Setup-2.1.0-win-x64.exe -Algorithm SHA256
+# 3. Install &amp; launch (zero-UAC task + signed PawnIO driver)
+.\VortiLuma-Setup-2.1.0-win-x64.exe</pre>
     </section>
 
     <footer>
@@ -289,7 +152,6 @@ Get-FileHash .\VortiLuma-Setup-2.0.0-win-x64.exe -Algorithm SHA256
         Created by <a href="https://github.com/oscarlosu-lab">oscarlosu-lab</a> •
         Dedicated to Blaserd •
         Non-Commercial Source-Available License •
-        <a href="https://t.me/oscarlosu_lab" target="_blank" rel="noopener">Telegram</a> •
         <a href="https://ko-fi.com/oscarlosu">Ko-fi</a>
       </p>
     </footer>
@@ -298,35 +160,47 @@ Get-FileHash .\VortiLuma-Setup-2.0.0-win-x64.exe -Algorithm SHA256
   <script>
     const i18n = {
       en: {
-        badge: "v2.0.0 Universal • Windows & Linux • Clean-Room Native",
-        subtitle: "100% independent all-in-one RGB & Fan Studio: 2D Spatial Canvas, Pulse ID, 269+ clean-room HidSharp USB + Cooling Hubs, SHA-256 verified device registry, PawnIO SMBus RAM, NVAPI GPU I2C, and 7-curve PWM control.",
+        badge: "v2.1.0 Universal • Windows & Linux • Clean-Room Native",
+        subtitle: "100% independent all-in-one RGB & Fan Studio: 2D Spatial Canvas, 225 Component Geometries, 1,277 clean-room USB devices (40 families), Serial/CDC + 10 LAN protocols + Art-Net, OpenRGB v3 & Chroma SDK servers, PawnIO SMBus, NVIDIA/AMD GPU I2C, and hardened 7-curve PWM control.",
         ctaDl: "Download Latest Release",
+        ctaGuide: "User Guide",
         ctaHw: "Request Hardware",
         c1t: "Universal Clean-Room Engine",
-        c1d: "269+ built-in USB devices + SHA-256 verified registry sync across ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, HID LampArray, RAM SMBus, and GPU I2C.",
+        c1d: "1,277 built-in USB devices across 40 families + 45 SHA-256 verified registry/ packs covering ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, Wooting, QMK, LampArray, RAM/MB SMBus, and NVIDIA/AMD GPU I2C.",
         c2t: "2D Spatial Canvas & Pulse ID",
-        c2d: "Place, rotate, scale, and split ARGB headers into individual components. Locate physical fans instantly with Pulse ID or LED Chase.",
+        c2d: "Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Locate physical hardware instantly with Pulse ID or LED Chase.",
         c3t: "Motherboard + GPU + USB Hub Fans",
-        c3d: "LibreHardwareMonitor/PawnIO + hwmon + Corsair/Lian Li/NZXT USB cooling hubs with 7 curves, 1-click Auto-Calibrate All, PANIC 100%, and BIOS failsafe.",
-        c4t: "Verified Registry & Room RGB",
-        c4d: "Fingerprint-driven registry/ packs + 1-click Hardware Fingerprint export, Screen Ambience, WASAPI Audio FFT, CS2/Dota 2 GSI, WLED, Govee LAN, DDP/E1.31, and 138/138 verified xUnit tests.",
+        c3d: "LibreHardwareMonitor/PawnIO + hwmon + USB cooling hubs with 7 hardened curves (per-tick memoization, directional hysteresis, PI anti-windup, 2-tick stall debounce), PANIC 100%, and BIOS failsafe.",
+        c4t: "SDK Servers, LAN & Verification",
+        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), CSRF-hardened Webhook (:9089), 10 LAN protocols + Art-Net, Wireless Battery, LCD telemetry, and 192/192 verified xUnit tests.",
+        shotsTitle: "Live Studio Screenshots",
+        s1: "Studio Dashboard & Live 60s Telemetry",
+        s2: "2D Spatial RGB Canvas & 225 Component Geometries",
+        s3: "Hardened 7-Curve Fan & Pump Studio",
+        s4: "Universal Drivers & SHA-256 Registry Sync",
         dedTitle: "Special Dedication",
         dedBody: "Dedicated to my friend and brother Blaserd, who inspired the original idea that brought VortiLuma to life.",
         buildTitle: "Download & Verify (SHA-256)"
       },
       es: {
-        badge: "v2.0.0 Universal • Windows y Linux • Nativo Clean-Room",
-        subtitle: "Estudio RGB y Ventiladores 100% independiente todo-en-uno: Canvas Espacial 2D, Pulse ID, 269+ dispositivos USB + Hubs HidSharp, registro verificado SHA-256, RAM SMBus PawnIO, GPU I2C NVAPI y 7 curvas PWM.",
+        badge: "v2.1.0 Universal • Windows y Linux • Nativo Clean-Room",
+        subtitle: "Estudio RGB y Ventiladores 100% independiente todo-en-uno: Canvas Espacial 2D, 225 Geometrías ARGB, 1.277 dispositivos USB (40 familias), Serial/CDC + 10 protocolos LAN + Art-Net, servidores OpenRGB v3 y Chroma SDK, SMBus PawnIO, GPU I2C NVIDIA/AMD y 7 curvas PWM endurecidas.",
         ctaDl: "Descargar Última Release",
+        ctaGuide: "Manual de Uso",
         ctaHw: "Solicitar Hardware",
         c1t: "Motor Universal Clean-Room",
-        c1d: "269+ dispositivos USB integrados + sincronización SHA-256 para ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, HID LampArray, RAM SMBus y GPU I2C.",
+        c1d: "1.277 dispositivos USB en 40 familias + 45 packs registry/ verificados con SHA-256 para ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, Wooting, QMK, LampArray, RAM/Placa SMBus y GPU I2C NVIDIA/AMD.",
         c2t: "Canvas Espacial 2D y Pulse ID",
-        c2d: "Coloca, rota, escala y divide cabeceras ARGB en componentes individuales. Localiza ventiladores físicos al instante con Pulse ID o LED Chase.",
+        c2d: "Coloca, rota, escala y divide cabeceras ARGB en 225 geometrías 2D exactas. Localiza hardware físico al instante con Pulse ID o LED Chase.",
         c3t: "Fans Placa + GPU + Hubs USB",
-        c3d: "LibreHardwareMonitor/PawnIO + hwmon + hubs USB Corsair/Lian Li/NZXT con 7 curvas, Auto-Calibración Global, PÁNICO 100% y restauración BIOS.",
-        c4t: "Registro Verificado y Room RGB",
-        c4d: "Packs registry/ por huella + exportación de Huella de Hardware en 1 clic, Screen Ambience, Audio FFT WASAPI, CS2/Dota 2 GSI, WLED, Govee LAN, DDP/E1.31 y 138/138 tests xUnit verificados.",
+        c3d: "LibreHardwareMonitor/PawnIO + hwmon + hubs USB con 7 curvas endurecidas (caché por tick, histéresis direccional, anti-windup PI y debounce de 2 ticks), PÁNICO 100% y restauración BIOS.",
+        c4t: "Servidores SDK, LAN y Verificación",
+        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), Webhook anti-CSRF (:9089), 10 protocolos LAN + Art-Net, batería wireless, LCD y 192/192 tests xUnit verificados.",
+        shotsTitle: "Capturas del Estudio en Vivo",
+        s1: "Panel Principal y Telemetría 60s",
+        s2: "Lienzo RGB 2D y 225 Geometrías ARGB",
+        s3: "Estudio de 7 Curvas y Bomba AIO",
+        s4: "Drivers Universales y Registro SHA-256",
         dedTitle: "Mención Especial",
         dedBody: "Dedicado a mi amigo y hermano Blaserd, quien inspiró la idea original que dio vida a VortiLuma.",
         buildTitle: "Descarga y Verificación (SHA-256)"
@@ -337,6 +211,11 @@ Get-FileHash .\VortiLuma-Setup-2.0.0-win-x64.exe -Algorithm SHA256
       document.getElementById("badge").textContent = t.badge;
       document.getElementById("subtitle").textContent = t.subtitle;
       document.getElementById("cta-dl").textContent = t.ctaDl;
+      const g = document.getElementById("cta-guide");
+      g.textContent = t.ctaGuide;
+      g.href = l === "es"
+        ? "https://github.com/oscarlosu-lab/VortiLuma/blob/main/docs/USER_GUIDE_ES.md"
+        : "https://github.com/oscarlosu-lab/VortiLuma/blob/main/docs/USER_GUIDE_EN.md";
       document.getElementById("cta-hw").textContent = t.ctaHw;
       document.getElementById("c1t").textContent = t.c1t;
       document.getElementById("c1d").textContent = t.c1d;
@@ -346,11 +225,15 @@ Get-FileHash .\VortiLuma-Setup-2.0.0-win-x64.exe -Algorithm SHA256
       document.getElementById("c3d").textContent = t.c3d;
       document.getElementById("c4t").textContent = t.c4t;
       document.getElementById("c4d").textContent = t.c4d;
-      document.getElementById("ded-title").textContent = t.dedTitle;
-      document.getElementById("ded-body").textContent = t.dedBody;
-      document.getElementById("build-title").textContent = t.buildTitle;
+      document.getElementById("shotsTitle").textContent = t.shotsTitle;
+      document.getElementById("s1").textContent = t.s1;
+      document.getElementById("s2").textContent = t.s2;
+      document.getElementById("s3").textContent = t.s3;
+      document.getElementById("s4").textContent = t.s4;
+      document.getElementById("dedTitle").textContent = t.dedTitle;
+      document.getElementById("dedBody").textContent = t.dedBody;
+      document.getElementById("buildTitle").textContent = t.buildTitle;
     }
   </script>
 </body>
-
 </html>

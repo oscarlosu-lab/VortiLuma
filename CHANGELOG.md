@@ -2,6 +2,27 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.1.0] - 2026-12-02
+### Added
+- **Full Clean-Room Ecosystem Expansion (40 USB Families & 1,280+ Devices)**:
+  - Expanded `devices/catalog.json` (`HardwareCatalog`) to **1,280+** factual USB devices across **40** clean-room `UsbProtocolFamily` implementations (adding QMK Raw HID, Cooler Master, Roccat, Wooting RGB565, Nollie ARGB, OpenRGB Pico, Thermaltake Riing/Toughfan, Aqua Computer Farbwerk/D5 Next, Arctic 10-port Fan Hub, EVGA HID, Glorious, Sony DualSense lightbar-only, Alienware, Turtle Beach, Elgato Stream Deck, Fnatic, Mountain, DRGB/Airgoo, HYTE, LG UltraGear, Creative Sound BlasterX, Anne Pro 2, Zalman Z-SYNC, Logitech X56 HOTAS, AIO Cooling Hubs for Corsair iCUE LINK / Lian Li Galahad II / NZXT Kraken Elite / ASUS Ryujin / Gigabyte Waterforce, and GenericPeripheralHid).
+  - Added `devices/components.json` and `ComponentCatalog` with **225** ARGB component geometries and exact 2D `LedCoordinates` sampling in `CanvasDevicePlacement`.
+  - Added `SerialRgbBackend` (zero-dependency Win32 `kernel32.dll` P/Invoke for Nollie CDC, HYTE CNVS, Adalight/Skydimo, PCDOCK).
+  - Added `SmartLightLanBackend` (10 LAN protocols: Yeelight, Nanoleaf + extControl v2 handshake, Twinkly + HTTP pairing, Cololight, MagicHome, Philips Hue REST v2/Entertainment, Lian Li LAN, MSI LAN, LeetDesk, LIFX), `LanDeviceDiscoveryService` (SSDP/UDP auto-discovery with Govee routing), and **Art-Net 4 (`:6454`)** in `DdpE131Backend`.
+  - Added `NativeMotherboardSmbusBackend` (ASUS SMBus ENE + Biostar via `GuardedSmbus`), NVIDIA Blackwell GPU RGB (`0x2B00..0x2FFF` for MSI/PNY/Gigabyte Gen4), GPU sub-vendors Colorful/ASRock/Lenovo, and SMBus probing for Corsair Dominator Titanium & Patriot Viper Steel RGB.
+  - Added loopback-only `OpenRgbSdkServer` (`127.0.0.1:6742`) and `ChromaRestSdkServer` (`127.0.0.1:54235`), `DeviceLcdBackend` (WinUSB/Serial telemetry rendering with strict `MARS GAMING` / `0x345F` and 5-layer `FoxuMarsDisplay` coexistence protection), and Canvas effects `NeonShiftEffect`, `SideToSideEffect`, and `KeystrokeRippleEffect` (backed by privacy-safe `KeystrokeInputMonitor`).
+  - Added `AmdAdlI2cTransport` (`atiadlxx.dll` AMD GPU I2C for Sapphire, PowerColor, XFX with `GuardedSmbus` flash protection), `MacroActionEngine` + `LocalActionWebhookServer` (`127.0.0.1:9089`), and `WirelessBatteryService` (Logitech HID++, Corsair Bragi, Razer, SteelSeries, ASUS ROG).
+  - Added bilingual User Guides (`docs/USER_GUIDE_EN.md` and `docs/USER_GUIDE_ES.md`) and live UI screenshots (`docs/images/screenshot-*.png`).
+### Improved & Fixed
+- **Fan Curve & Thermal Engine Hardening**: added per-tick curve memoization (`tickCache` eliminating multi-evaluation rate distortion across shared/Mix curves), directional asymmetric hysteresis (`HysteresisDirection`), `AutoTarget` PI anti-windup, zero-allocation sorted `EvaluateGraph` fast path, and 2-tick stall-glitch debounce (`LearnFromStallLocked`).
+- **Hardware Bus & SDK Hardening**:
+  - `NativeMotherboardSmbusBackend`: added ASUS PCI SubVendor (`0x1043`) / baseboard guard + read-only presence check before probing SMBus addresses.
+  - `NativeRamRgbBackend`: added `SplitSmbusChunks` so 35-byte Corsair Dominator Titanium frames (11 LEDs + XOR checksum) transmit intact across SMBus blocks.
+  - `AmdAdlI2cTransport`: added reference-counted `SharedAdlContext` (safe multi-GPU `Dispose()`) and full I2C read operations (`Action = 1`).
+  - `OpenRgbSdkServer` & `ChromaRestSdkServer`: full OpenRGB v3 `RGBController` binary serialization + per-zone isolation + `PktUpdateSingleLed`; HTTP/1.1 Keep-Alive, 64 KB limit, and `CHROMA_CUSTOM2`/`CHROMA_CUSTOM_KEY`.
+  - `LocalActionWebhookServer`: auto-generated cryptographic token when empty, constant-time SHA-256 comparison, `Origin` check, and `application/json` enforcement.
+  - `DeviceLcdBackend`, `WirelessBatteryService`, `ElgatoStreamDeck`, `SmartLightLanBackend`, and `build_device_registry.ps1`: 3 s process-probe cache, 5-inch LCD detection before clamping, WinUSB pipe writes, strict HID battery header validation, 24-bit BMP Stream Deck key tiles, Hue REST v2 throttling, TCP auto-reconnect, and canonical `0xXXXX` VID formatting (**45 packs, 1,277 devices**, **192/192** xUnit tests).
+
 ## [2.0.0] - 2026-12-02
 ### Added
 - **Clean-Room Universal Native Hardware Engine**:

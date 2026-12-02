@@ -1,0 +1,46 @@
+[
+  {
+    "vendor": "Fnatic",
+    "model": "Fnatic MiniSTREAK",
+    "vendorIdHex": "0x2F0E",
+    "productIdHex": "0x0102",
+    "family": "FnaticHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Fnatic",
+    "model": "Fnatic MiniSTREAK Speed",
+    "vendorIdHex": "0x2F0E",
+    "productIdHex": "0x0103",
+    "family": "FnaticHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Fnatic",
+    "model": "Fnatic STREAK65",
+    "vendorIdHex": "0x2F0E",
+    "productIdHex": "0x0105",
+    "family": "FnaticHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Fnatic",
+    "model": "Fnatic STREAK",
+    "vendorIdHex": "0x2F0E",
+    "productIdHex": "0x0101",
+    "family": "FnaticHid",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

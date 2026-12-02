@@ -1,0 +1,101 @@
+[
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "SRGBmods LED Controller v1",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1205",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "SRGBmods LED Controller v2",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1201",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "SRGBmods Pico LC",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1123",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "SRGBmods Wifi LC - Nanoleaf",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1176",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "SRGBmods Wifi LC - WLED",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x113B",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "nerdytec CYKEY QMK ANSI Keyboard",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x12AF",
+    "family": "SrgbModsUsb",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "nerdytec CYKEY QMK ISO Keyboard",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x12B0",
+    "family": "SrgbModsUsb",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "Prism Mini",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1407",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  },
+  {
+    "vendor": "OpenRGB Pico",
+    "model": "Prism S",
+    "vendorIdHex": "0x16D0",
+    "productIdHex": "0x1294",
+    "family": "SrgbModsUsb",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 60,
+    "channels": 4
+  }
+]

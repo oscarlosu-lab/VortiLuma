@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "Creative",
+    "model": "Sound BlasterX Katana",
+    "vendorIdHex": "0x041E",
+    "productIdHex": "0x3247",
+    "family": "CreativeSoundBlaster",
+    "deviceType": "Unknown",
+    "shape": "LinearStrip",
+    "ledCount": 16,
+    "channels": 1
+  }
+]
