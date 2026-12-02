@@ -1,0 +1,68 @@
+[
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (1030)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x1030",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  },
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (1040)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x1040",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  },
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (1440)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x1440",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  },
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (1701)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x1701",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  },
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (1901)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x1901",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  },
+  {
+    "vendor": "INSTANT",
+    "model": "INSTANT Gaming Mouse (2031)",
+    "vendorIdHex": "0x30FA",
+    "productIdHex": "0x2031",
+    "family": "InstantMouse",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 1,
+    "channels": 1
+  }
+]

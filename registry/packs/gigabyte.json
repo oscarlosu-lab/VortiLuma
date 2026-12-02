@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte RGB Fusion 2.0 (IT5702)",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0x5702",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte RGB Fusion 2.0 (IT5711)",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0x5711",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte RGB Fusion 2.0 (IT8296)",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0x8296",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte RGB Fusion 2.0 (IT8297)",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0x8297",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "Gigabyte",
+    "model": "Gigabyte Aorus Controller (8950)",
+    "vendorIdHex": "0x048D",
+    "productIdHex": "0x8950",
+    "family": "GigabyteFusion2",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

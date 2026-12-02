@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "Microsoft",
+    "model": "Microsoft Dynamic Lighting Controller",
+    "vendorIdHex": "0x045E",
+    "productIdHex": "0x09A1",
+    "family": "LampArray",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 1
+  }
+]

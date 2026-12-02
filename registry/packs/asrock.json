@@ -1,0 +1,13 @@
+[
+  {
+    "vendor": "ASRock",
+    "model": "ASRock Polychrome USB",
+    "vendorIdHex": "0x26CE",
+    "productIdHex": "0x01A2",
+    "family": "AsrockPolychrome",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  }
+]

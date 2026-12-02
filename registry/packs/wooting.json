@@ -1,0 +1,54 @@
+[
+  {
+    "vendor": "Wooting",
+    "model": "Wooting Two HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1220",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 104,
+    "channels": 1,
+    "matrixWidth": 21,
+    "matrixHeight": 6
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 60HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1310",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 61,
+    "channels": 1,
+    "matrixWidth": 15,
+    "matrixHeight": 5
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 60HE+",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1312",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 61,
+    "channels": 1,
+    "matrixWidth": 15,
+    "matrixHeight": 5
+  },
+  {
+    "vendor": "Wooting",
+    "model": "Wooting 80HE",
+    "vendorIdHex": "0x31E3",
+    "productIdHex": "0x1320",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 84,
+    "channels": 1,
+    "matrixWidth": 17,
+    "matrixHeight": 6
+  }
+]

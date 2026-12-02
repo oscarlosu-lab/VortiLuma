@@ -1,0 +1,41 @@
+[
+  {
+    "vendor": "Keychron",
+    "model": "Keychron Q1 Pro (LampArray)",
+    "vendorIdHex": "0x3434",
+    "productIdHex": "0x0101",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 84,
+    "channels": 1,
+    "matrixWidth": 16,
+    "matrixHeight": 6
+  },
+  {
+    "vendor": "Keychron",
+    "model": "Keychron K8 Pro (LampArray)",
+    "vendorIdHex": "0x3434",
+    "productIdHex": "0x0311",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 87,
+    "channels": 1,
+    "matrixWidth": 18,
+    "matrixHeight": 6
+  },
+  {
+    "vendor": "Keychron",
+    "model": "Keychron Q1 HE (LampArray)",
+    "vendorIdHex": "0x3434",
+    "productIdHex": "0x0610",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 82,
+    "channels": 1,
+    "matrixWidth": 16,
+    "matrixHeight": 6
+  }
+]

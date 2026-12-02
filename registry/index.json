@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "updatedUtc": "2026-12-02T03:20:36.3724186+00:00",
+  "packs": [
+    {
+      "id": "asrock",
+      "vendorIdsHex": [
+        "0X26CE"
+      ],
+      "file": "packs/asrock.json",
+      "sha256": "367a8d1cb7f4969b55353e4f4c5d2234340a6d1cd4f49a281f8168508f2383c9",
+      "deviceCount": 1
+    },
+    {
+      "id": "asus",
+      "vendorIdsHex": [
+        "0X0B05"
+      ],
+      "file": "packs/asus.json",
+      "sha256": "b0313319facdb4b8395b33eea2b68ac9a0921eaa3fa1d99fa2045b476fb4cf79",
+      "deviceCount": 15
+    },
+    {
+      "id": "corsair",
+      "vendorIdsHex": [
+        "0X1B1C"
+      ],
+      "file": "packs/corsair.json",
+      "sha256": "490cfa40041d7879c0cf05c790e0185f81a5fe83cbbfde130fd3d55832cc30d3",
+      "deviceCount": 37
+    },
+    {
+      "id": "gigabyte",
+      "vendorIdsHex": [
+        "0X048D"
+      ],
+      "file": "packs/gigabyte.json",
+      "sha256": "7fa850d284ff370aa17f87fbf9c2839831be7afcbb6a2775d628a094aaf747af",
+      "deviceCount": 5
+    },
+    {
+      "id": "glorious",
+      "vendorIdsHex": [
+        "0X320F"
+      ],
+      "file": "packs/glorious.json",
+      "sha256": "f913bda0457d5ac5659138329076ce8cb908d440977e8aaea920ca3f176a4f1d",
+      "deviceCount": 1
+    },
+    {
+      "id": "hyperx",
+      "vendorIdsHex": [
+        "0X03F0",
+        "0X0951"
+      ],
+      "file": "packs/hyperx.json",
+      "sha256": "e2e8d1403c53e38826d20304f28a754364e9524edd7b902496212a1cae596a97",
+      "deviceCount": 12
+    },
+    {
+      "id": "instant",
+      "vendorIdsHex": [
+        "0X30FA"
+      ],
+      "file": "packs/instant.json",
+      "sha256": "5d9da2992fd1c91632a373bec3bf9479b99fc01421895604098e923312020185",
+      "deviceCount": 6
+    },
+    {
+      "id": "keychron",
+      "vendorIdsHex": [
+        "0X3434"
+      ],
+      "file": "packs/keychron.json",
+      "sha256": "8bb6e34a7a562561b6e11a323ef5284e5ba4c9ec4962891b132321c63d0da6df",
+      "deviceCount": 3
+    },
+    {
+      "id": "lian-li",
+      "vendorIdsHex": [
+        "0X0CF2"
+      ],
+      "file": "packs/lian-li.json",
+      "sha256": "d0c56afabc3ce677269ea25af2e7aed2aa4f417b8c9c386d42d1e7407737d3e1",
+      "deviceCount": 9
+    },
+    {
+      "id": "logitech",
+      "vendorIdsHex": [
+        "0X046D"
+      ],
+      "file": "packs/logitech.json",
+      "sha256": "1d4fffbb8a238cb75d23e320c51897cc987bb4838b923486a05c362f74ea6b80",
+      "deviceCount": 35
+    },
+    {
+      "id": "microsoft",
+      "vendorIdsHex": [
+        "0X045E"
+      ],
+      "file": "packs/microsoft.json",
+      "sha256": "758b6022e1d8d82f3951ed75047a02a8fb847eeeed8efefe2a62b5ba1db34747",
+      "deviceCount": 1
+    },
+    {
+      "id": "msi",
+      "vendorIdsHex": [
+        "0X0DB0",
+        "0X1462"
+      ],
+      "file": "packs/msi.json",
+      "sha256": "1681bc9ca02df24b6a94d89abe8068c5edf71f34aba3f5632d30f74ed89c5003",
+      "deviceCount": 39
+    },
+    {
+      "id": "nzxt",
+      "vendorIdsHex": [
+        "0X1E71"
+      ],
+      "file": "packs/nzxt.json",
+      "sha256": "06dd997f8c84752f35c4610b7824d09772aad28c3539c3c5912fa136b1fd377a",
+      "deviceCount": 14
+    },
+    {
+      "id": "razer",
+      "vendorIdsHex": [
+        "0X1532"
+      ],
+      "file": "packs/razer.json",
+      "sha256": "6175f27212ac70ecb84af9696cddaf7b913050194eeab381d92127c9a8e11486",
+      "deviceCount": 64
+    },
+    {
+      "id": "steelseries",
+      "vendorIdsHex": [
+        "0X1038"
+      ],
+      "file": "packs/steelseries.json",
+      "sha256": "6966e8ef25777429c02b5ed59096c4a65e0c49929480621ef36ae171b27e4f5e",
+      "deviceCount": 23
+    },
+    {
+      "id": "wooting",
+      "vendorIdsHex": [
+        "0X31E3"
+      ],
+      "file": "packs/wooting.json",
+      "sha256": "305276d47327f27a2e0c464c98d142d155df9ed0afc808d11a619a938aa0fd94",
+      "deviceCount": 4
+    }
+  ]
+}

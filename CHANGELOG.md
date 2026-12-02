@@ -1,0 +1,263 @@
+# Changelog
+
+All notable changes to **VortiLuma** are documented in this file.
+
+## [2.0.0] - 2026-12-02
+### Added
+- **Clean-Room Universal Native Hardware Engine**:
+  - Expanded factual `devices/catalog.json` (`HardwareCatalog`) to 269 unique USB entries across all 14 native C# protocol families (**ASUS Aura USB**, **MSI Mystic Light**, **Gigabyte RGB Fusion 2.0**, **ASRock Polychrome**, **Corsair Bragi / Commander CORE / CORE XT / DUO / iCUE LINK**, **Corsair Legacy / Commander PRO**, **Lian Li Uni Hub**, **NZXT Hue 2 / Smart Device V2 / Kraken**, **Razer Chroma**, **Logitech HID++ 2.0**, **SteelSeries**, **HyperX**, **INSTANT**, and **HID LampArray**).
+  - Added fingerprint-driven SHA-256 verified catalog sync (`HardwarePluginSyncService` targeting `oscarlosu-lab/VortiLuma/main/registry/` + `scripts/build_device_registry.ps1`), 3-layer catalog precedence (built-in -> synced cache -> `%AppData%\VortiLuma\devices\` user overrides), and 1-click privacy-safe Hardware Fingerprint JSON export (`HardwareFingerprintService`).
+  - Restored Windows motherboard & GPU sensor/fan control via `LibreHardwareMonitorLib 0.9.6` (PawnIO-backed, `IsMemoryEnabled = false` to isolate DIMM SMBus) plus `UsbFanHubBackend` bridging Corsair/Lian Li/NZXT USB hub fans & temperature probes into `FanControlEngine`.
+  - Added `NativeRamRgbBackend` over signed PawnIO SMBus modules (`SmbusI801`, `SmbusIntelSkylakeIMC`, `SmbusPIIX4`, `SmbusNCT6793`) with `GuardedSmbus` (blocking SPD EEPROM, DDR4 WP, and flash-save commands) for Corsair, ENE Aura, Kingston Fury, Crucial Ballistix, and Patriot Viper.
+  - Added `NativeGpuRgbBackend` over `NvApiI2cTransport` with per-address circuit-breaker backoff for ASUS, MSI, Gigabyte, EVGA, Zotac, PNY, Palit, and Gainward.
+
+### Changed
+- Removed all third-party copyrighted plugin scripts and JS runtime (`Jint`), restoring VortiLuma's **Non-Commercial Source-Available License with Mandatory Attribution (`oscarlosu-lab`)**.
+
+## [1.19.0] - 2026-11-29
+### Added
+- Gigabyte Gen1 Vision and Gen2 Master (per-LED) and EVGA Ampere graphics card RGB, ported from SignalRGB. Gigabyte cards must answer the plugin's 0xAB probe, read over a new register-less NvAPI I2C read. EVGA Ampere zone modes and ARGB LED count are written only when they differ from what the card reports.
+- Lian Li Uni Hub fan speed control, ported from SignalRGB: with RPM readback on SL Infinity, SL V2 and AL V2 (V2 RPM layout from lian-li-linux). Behind the experimental USB switch; ports are handed back to the motherboard PWM on close.
+- Corsair Commander CORE (with pump), CORE XT and DUO fans, RPM and temperature probes, ported from FanControl.CorsairLink. Behind the experimental USB switch; the fans go back to the controller's own curves on close.
+- Built-in plugins: the FanControl-style plugin loader now also loads plugins compiled into VortiLuma.
+- Corsair Commander CORE lighting, ported from OpenRGB, through the same connection as its fans. VortiLuma reads the LED count per port that the controller already has and never rewrites the port configuration.
+- Corsair Commander PRO fans and temperature probes, Hydro Platinum / Pro XT / Elite AIOs (pump, fans, liquid temperature), iCUE LINK System Hub (every LINK fan, pump, AIO and block) and the XC7 LCD water block temperature, ported from FanControl.CorsairLink. All are behind the experimental USB switch. Commander PRO lighting and fans share one connection.
+- HID LampArray devices (the standard behind Windows Dynamic Lighting), ported from OpenRGB, for any device that has no protocol of its own in VortiLuma. If Windows Dynamic Lighting is on, the conflict guard says to turn it off so it does not fight over the lamps.
+- FanControl custom sensors: Mix (max, min, average, sum, subtract), Offset (fixed or %), Time average and File. They show up as temperature sources for curves and can chain.
+- SignalRGB device plugins: VortiLuma runs SignalRGB's own HID device plugins (keyboards, mice, headsets, AIOs, controllers) in a built-in JavaScript host, so any HID device SignalRGB supports gets per-LED lighting. Off until you tick it in Hardware; devices VortiLuma already drives, protected devices and LCD screens are left out, and fan control in the plugins stays disabled.
+- RAM RGB over SMBus through SignalRGB's RAM plugins (Patriot Viper / Viper Steel, Corsair Vengeance Pro / Dominator, Kingston Fury, Crucial Ballistix, ENE-based modules), on the signed PawnIO SMBus modules. Separate switch, off by default. VortiLuma refuses SPD EEPROM writes, DDR4 SPD write-protect commands and the ENE save-to-flash command, puts the SPD back on page 0 after each scan, and only runs the ENE scan (which remaps addresses) when some DIMM is not from a brand with its own plugin and nothing else was found on that bus.
+- Game State Integration for Counter-Strike 2 and Dota 2, as in Aurora: VortiLuma listens on 127.0.0.1:9088, installs the game cfg files in one click (with a private token) and adds two effects, Game: Health (health, Dota 2 mana, flash, fire, planted bomb) and Game: Ammo. Off until you tick it in Settings.
+- Eight effects from OpenRGBEffectsPlugin: Color Wheel, Spiral, Swirl Circles, Wavy, Visor, Comet, Bubbles and Rain.
+
+### Changed
+- Install and go: every driver (experimental USB RGB, SignalRGB device plugins, RAM over SMBus, GPU RGB) and Game State Integration are on by default, also for existing installs (settings schema 7). The installer installs PawnIO whenever it is missing (found by its Windows service, so it is skipped when already there; launched with "-install" as LibreHardwareMonitor does), and the game cfg files are written on start. While the SignalRGB app is open, its device plugins wait so the two programs never drive the same device.
+- ASUS Aura USB motherboards are now scanned the way OpenRGB does it: the controller's config table gives the number of ARGB headers and the board's own LEDs (new "Mainboard" zone), and the firmware decides the effect channel order. The "ARGB channels" box is only used if the controller does not answer. The LEDs on a fan or strip plugged into an ARGB header cannot be counted by any program; those zones still use the default LED count.
+- Debug mode (Devices and Drivers): writes logs/debug-*.log in the settings folder with a system summary (board, BIOS, CPU, DIMMs, GPUs, HID devices) and every detection step: USB controllers and the Aura config table, GPU boards tried and their first I2C writes, SMBus buses and transfers, SignalRGB plugin scans. "Rescan hardware" now also restarts the SignalRGB plugins, and their status is shown in the status line.
+- Gigabyte RTX 50 single-zone cards (AERO / EAGLE) did not change colour: direct packets carried brightness 0, and blank packets for zones the card does not have overwrote the colour. Both now follow OpenRGB.
+- Device engine rebuild, one source per device (plan in docs/ENGINE_AUDIT.md):
+  - SMBus is a translation of OpenRGB's PawnIO bus (i2c_smbus_pawnio.cpp, i2c_smbus.cpp) with OpenRGB's signed module set (i801, PIIX4 ports 0/1, NCT6793, Skylake IMC); RAMSPDToolkit is no longer used.
+  - RAM lighting uses OpenRGB's own DRAM controllers, in OpenRGB's detection order and only on the chipset SMBus OpenRGB scans: Corsair, Crucial Ballistix, ENE, Gigabyte Fusion 2 DRAM, and the SPD-based HyperX, Kingston Fury (DDR4/DDR5) and Patriot Viper / Viper Steel; SignalRGB RAM plugins are no longer used. A brand with a native controller no longer goes through SignalRGB's plugins.
+  - Commander CORE XT lighting follows OpenLinkHub: LED ports initialised and re-typed from what the controller reports, colours on their own open endpoint (handle 0), no padding.
+  - iCUE LINK hub rewritten from OpenLinkHub: devices, pumps (marked as pumps, 50 % minimum), fans, temperatures, liquid-cooler protection and lighting for every LINK device.
+  - Removed two GPU writes that save to the card in OpenRGB: ASUS Aura 0x0E and MSI v2 0x3F.
+- RAM that takes SMBus block writes (Corsair Vengeance RGB Pro / Pro SL, Dominator) stayed dark on Intel boards: RAMSPDToolkit sends block writes to PawnIO's i801 module with 5 input cells and the data one cell late, so every one was refused (0x80070057). VortiLuma now sends them itself with the 9-cell layout the module reads, under the same machine-wide SMBus mutex.
+- The SMBus search retries on the next rescan when it found nothing, instead of giving up until VortiLuma restarts.
+- The whole interface is now fully in Spanish or English (screens, status messages and engine messages); the first launch follows the system language and the ES / EN button still switches it.
+- Lian Li SL Infinity lighting follows SignalRGB's layout: 4 fan groups of 4 fans with 8 inner and 12 outer LEDs each, committed per ring.
+
+### Fixed
+- NVIDIA GPU RGB recovers after a driver reset, TDR or sleep: NvAPI is re-initialised and the GPUs re-enumerated with a 5 s to 5 min backoff, instead of dropping the card until restart.
+- INSTANT-protocol mice (30FA:1030/1040/1440): direct mode was initialised with the brightness byte at 0x0F, which the mouse treats as off; it now sends 0x08 (full), as OpenRGB does.
+- RGB changes (effect, colours, brightness, canvas layout) are saved on their own every 2 s and on exit, into the lighting profile in use even while a fans-only profile is active. Before, they were saved only with the Save button and dropped while a fans-only profile was active, so they were lost on every update.
+- A hardware access error (for example the NVIDIA driver restarting) no longer leaves fan control dead until VortiLuma restarts: as FanControl does, the backend hands the fans back, then reopens 5 s later.
+- Reloading plugins no longer duplicated their sensors and controls.
+
+## [1.18.0] - 2026-11-29
+### Added
+- Lian Li Uni Hub lighting (SL and its Redragon variant, AL / AL V2, SL Infinity, SL V2), ported from OpenRGB. Motherboard ARGB passthrough is turned off on SL Infinity and SL V2 so software colours show. Experimental.
+- MSI Mystic Light lighting for the 185-byte boards OpenRGB lists as tested with per-LED direct mode (about 85 boards, including shared-ID boards read from the serial number). Experimental. The flash save flag is never set and the board's own settings are re-applied, volatile, on close.
+- FanControl import now reads every curve type: linear, flat, mix curves, trigger, sync and auto (as a linear ramp), not only graph curves.
+- Graphics card RGB for MSI (single zone, Lovelace and Blackwell per-LED), Gigabyte (Gen3 XTREME, Gen4 Blackwell), EVGA (Pascal, Turing), PNY / Palit / Gainward, Colorful and older ASUS cards, over NvAPI I2C, ported from SignalRGB's GPU plugins. Matched by exact PCI IDs; nothing is written to any other card. Untested on real cards.
+
+### Fixed
+- A temperature sensor that stops reporting no longer reads as 45 °C (quiet fans): the last good value is held for 10 s, then it reads as 80 °C.
+- LibreHardwareMonitor's memory group is off: it probes the DIMMs' SMBus, which upstream links to boards losing standby power; fan control does not need it.
+- After the PC wakes from sleep every fan output is written again instead of being skipped as unchanged.
+- FanControl import: mixed-sensor functions were mapped with the wrong order (FanControl uses Average, Max, Min, Sum, Subtract for sensors and Max, Sum, Average, Min, Subtract for mix curves).
+- A fan whose controller was changed outside VortiLuma (BIOS, another program, resume from sleep) kept the wrong speed because unchanged values were not re-sent. The value is now written again after 10 s of mismatch, as FanControl does.
+
+## [1.17.0] - 2026-11-29
+### Changed
+- Fan writes are whole percents and an unchanged value is not sent again.
+- A graphics card asked for 0 % is handed back to its driver (its own zero-RPM), instead of being written 0 %.
+- A fan that does not start holds its start point for 6 s, then creeps up 3 % at a time.
+- License: GPL-3.0-or-later with mandatory attribution (section 7(b)), replacing the non-commercial source-available license, so OpenRGB (GPL-2.0-or-later) code can be used.
+
+### Added
+- "Curved" graph interpolation: each segment rises as t^strength of its first point.
+- Fans-only presets reshaped after the stock curves of other fan suites (floor, then curved rise to 100 %), with a fixed-speed pump curve (70 % Silent, 100 % otherwise).
+- Per-channel direct control: the requested value is sent as is, without stop-point lift, kickstart or stall learning.
+
+## [1.16.0] - 2026-11-28
+### Added
+- Import FanControl configurations as fans-only profiles: graph curves (points, hysteresis, response time), mixed temperature sources, per-fan curve, minimum, maximum, offset, start/stop points, tachometer pairing and names.
+
+## [1.15.0] - 2026-11-28
+### Added
+- Graph curves can be Linear, Smooth (eased) or Stepped between points.
+- "React at once at the curve's ends": response window and hysteresis are bypassed at or beyond the first/last temperature (on by default).
+- Per-channel offset %, proportional Sync offset, and a deadband for AutoTarget curves.
+
+## [1.14.0] - 2026-11-28
+### Added
+- Every fan card shows the curve value, the applied value and the reason for any difference; the curve graph shows the same for the selected curve.
+- Per curve: "follow exactly" (no smoothing, hysteresis or ramp) and "stop below" a temperature (graphics cards hand over to their driver's zero-RPM; pumps never stop).
+
+### Fixed
+- Stop points learned by 1.13.2 (too high) are discarded once.
+- The curve parameter panel title was empty.
+
+## [1.13.3] - 2026-11-28
+### Fixed
+- Auto-map no longer takes channels that a profile or "Back to automatic" leaves on BIOS/driver control.
+- Stall learning measured the kick instead of the regulated duty and set stop points too high.
+- Empty headers no longer take part in stall learning nor raise a permanent "no rotation" warning.
+
+## [1.13.2] - 2026-11-28
+### Fixed
+- Fans that stopped and restarted over and over: a fan asked to turn that reads 0 RPM is kicked, and its real stop and start points are learned from what happens and saved per machine. A fan that does not turn even at 100% is reported and no longer kicked.
+
+## [1.13.1] - 2026-11-28
+### Fixed
+- AutoTarget values (target, gains) were cut off in the curve panel.
+- Auto-map explains when nothing needed mapping.
+
+## [1.13.0] - 2026-11-28
+### Added
+- INSTANT gaming mice (30FA:1030/1040/1440/1540) as experimental: documented protocol with no stored settings; updates limited to 20 per second. Rebranded mice on the same ID (GLAB Kult Nitro Core) ignore it.
+- Experimental: ASRock Polychrome USB (static colour per zone, never commits to flash) and Razer Chroma peripherals (custom frame, 17 models).
+
+## [1.12.0] - 2026-11-28
+### Added
+- Native USB lighting drivers written from protocol facts: Gigabyte RGB Fusion 2 (IT8297 family, volatile commands only), Corsair Lighting Node / Commander Pro (with keep-alive and release to hardware mode), NZXT Hue 2 / Smart Device V2 / RGB & Fan Controller (accessory discovery). Experimental opt-in until tested on real hardware.
+
+### Fixed
+- A fan asked to run below its measured stop point stood still; the request is now lifted to the stop point and a stalled fan is kick-started.
+
+### Removed
+- Unverified packet builders for MSI, ASRock, Lian Li and Razer.
+
+## [1.11.0] - 2026-11-28
+### Changed
+- Thermal emergency only reacts to processor and graphics-core temperatures (drives, VRAM or VRM no longer force 100%).
+- Balanced, Silent and the quieter fans-only presets leave graphics fans on the driver's zero-RPM curve; old settings are migrated.
+- Unverified USB RGB protocols (all vendors except ASUS Aura) are a separate opt-in.
+
+### Added
+- "Back to automatic" per fan channel.
+
+### Fixed
+- RGB devices detected after a profile was saved now get a canvas position and receive colour.
+- Game rules match whole process names.
+
+## [1.10.0] - 2026-11-28
+### Changed
+- Calibration rebuilt: exclusive raw control, steady-speed detection, real Start from rest for stoppable fans, cancel button, thresholds saved per machine.
+
+### Fixed
+- Kickstart, channel maximum, profile changes, Identify and parallel runs no longer distort measurements.
+- Calibrate All stops at the first abort; only CPU and graphics temperatures abort it.
+- Channels never borrow another fan's tachometer.
+
+## [1.9.1] - 2026-11-28
+### Fixed
+- Critical: reloading a profile (with the fan view loaded) cleared every curve and tachometer pairing, leaving fans on BIOS control and showing 0 or stale RPM.
+- The selected curve is kept when lists refresh.
+
+## [1.9.0] - 2026-11-28
+### Added
+- Auto-calibration hides empty fan headers; manual hide switch and "show hidden" view.
+
+### Changed
+- Fan averages and dashboard sensors cover real fans only.
+
+## [1.8.1] - 2026-11-28
+### Fixed
+- ASUS GPU RGB: rewritten ENE protocol (valid NVAPI speed and register addressing, block writes, red-blue-green order, LED count read from the card).
+- The chip is identified through reads before any write; status explains why a card is not listed.
+- RGB enable boxes are saved immediately.
+
+### Removed
+- GPU I2C writes for MSI, Gigabyte, EVGA and Zotac, which had no verified protocol.
+
+## [1.8.0] - 2026-11-28
+### Added
+- **Identify** button per fan channel (100% for 6 seconds).
+- Custom name, device type and brand per channel; graphics cards and recognised controllers are pre-filled.
+
+## [1.7.0] - 2026-11-28
+### Added
+- Fans-only profiles (Silent, Balanced, Performance) that leave lighting untouched.
+- Pump detection and per-channel pump switch with a 70% floor.
+
+### Changed
+- VortiLuma always starts in Full Control.
+
+### Fixed
+- Content at the bottom of Dashboard, Devices and Settings could not be scrolled into view; fan channels now wrap.
+
+## [1.6.0] - 2026-11-28
+### Changed
+- **Real hardware only**: the Virtual Simulator mode was removed. VortiLuma starts in **Monitor** and remembers **Full Control** once enabled. Old settings are migrated.
+- Starter profiles now work on any machine through automatic CPU/GPU sensor selection.
+- **Windows installer** (Inno Setup) into `Program Files` with elevated autostart and prompt-free launch.
+- Native GPU I2C RGB is experimental and off by default.
+
+### Fixed
+- Fans no longer freeze at a stale value after a profile change, a lost sensor or a control-loop error.
+- Calibration keeps a safe floor, skips pumps, aborts when hot and restores manual settings.
+- Panic and thermal emergency override manual values and channel maximums.
+- Fans are restored synchronously on every exit path.
+- Corrupt settings are backed up; saved network RGB endpoints reconnect at startup.
+
+### Security
+- Elevated tasks only target `Program Files`; uninstall removes them.
+- PawnIO installer signature verification; update file locked and re-hashed before launch.
+- Monitor mode no longer writes to plugin channels. No build paths in release binaries.
+
+## [1.5.0] - 2026-11-28
+### Added
+- **Universal Multi-Vendor Native USB RGB (`UniversalUsbRgbBackend`)**: pure user-space `HidSharp` support for **ASUS Aura USB**, **MSI Mystic Light**, **Gigabyte RGB Fusion 2.0**, **ASRock Polychrome**, **Corsair Lighting Node/Commander**, **NZXT Hue 2**, **Lian Li Uni Hub**, and **Razer Chroma** (with byte-88 XOR CRC).
+- **Universal Multi-Vendor GPU I2C RGB (`NativeGpuRgbBackend`)**: safe pinned `GCHandle` NVAPI I2C support for **ASUS**, **MSI**, **Gigabyte**, **EVGA**, and **Zotac** NVIDIA GPUs with zero `unsafe` blocks.
+- **1-Click Global Fan Auto-Calibration**: added `FanCalibrationService.CalibrateAllChannelsAsync` and **Auto-Calibrate All** button to detect physical `Start%` and `Stop%` thresholds dynamically on any motherboard or GPU.
+- **All-in-One Installer Upgrade**: `install.bat` runs `setup.ps1 -CreateDesktopShortcut -InstallPawnIo -RegisterElevatedStartup`, pre-creates `devices/`, `effects/`, and `plugins/`, and generates `uninstall.bat`.
+- **Special Dedication**: added About dedication to **Blaserd** in both English and Spanish.
+
+### Removed
+- Completely removed all OpenRGB SDK, process manager, and private `bin/rgb-engine/` coexistence code; VortiLuma operates 100% independently.
+- Scrubbed all system-specific hardcodes (vendor/device exclusions, GPU thresholds, and sample process names) for universal end-user compatibility.
+
+## [1.4.0] - 2026-11-28
+### Added
+- **Full Standalone Readiness (Zero External OpenRGB/FanControl Required)**:
+  - **Self-Contained Private RGB Engine Bundler**: `setup.ps1` and **Bundle Private RGB Engine** in UI copy the runtime into `bin/rgb-engine/` with isolated config (`%APPDATA%/VortiLuma/rgb-engine`), `StartAndAwaitReadyAsync`, and automatic SDK connection.
+  - **Elevation & Elevated Logon Autostart**: `ElevationService` with 1-click **Restart as Administrator** button + `StartupService` creating an elevated `VortiLuma_AutoStart` logon task (`schtasks /RL HIGHEST`, with `HKCU` fallback) so motherboard PWM works on boot without UAC prompts.
+  - **Live Hardware Auto-Curve Mapping**: `FanControlEngine.AutoBindLiveHardwareCurves()` automatically creates CPU/GPU/Mix curves, pairs tachometers, and locks `MinSafePercent = 50%` (`Start = 49%`, `Stop = 46%`) on Zero-RPM GPUs.
+
+## [1.3.0] - 2026-11-28
+### Added
+- **Standalone Unified Edition**: VortiLuma operates independently as a single installed application without requiring separate OpenRGB or FanControl installations.
+- **Native ASUS Aura USB Driver (`AsusAuraUsbBackend`)**: pure user-space C# `HidSharp` controller (`0xEC 0x40` 20-LED chunked Direct Mode).
+- **Private Embedded RGB Engine (`bin/rgb-engine/`) & Signed PawnIO 1-Click Bootstrapper**: self-contained engine launcher and 1-click signed `PawnIO_setup.exe` installer.
+- **Auto-Resize 0-LED ARGB Headers & Device Exclusion Filter**: automatically resizes `0`-LED motherboard ARGB zones (`PacketResizeZone 1000`) and filters out incompatible/excluded devices (e.g. `VID:PID` or name tokens).
+- **FanControl Smart Kickstart, `MinSafePercent`, and `PANIC 100%`**: 2-tick kickstart boost for stalled fans, per-channel safe minimum RPM floor, and instant top-bar `PANIC 100%` override.
+- **Security Policies & Bilingual Landing Page**: added `SECURITY.md`, `SECURITY_ES.md`, and live ES/EN switcher in `docs/index.html`.
+
+## [1.2.0] - 2026-11-28
+### Added
+- **Visual ColorPicker & Dashboard Live Studio**: embedded live 2D RGB mini-preview, 60-second CPU/GPU/PWM sparkline chart, and Avalonia `ColorPicker` palette selectors.
+- **Complete 7-Curve FanControl UI**: visual editors for `Linear`, `Mix` (source curve picker + operation), `Sync` (target channel + offset), `AutoTarget` (PI gains), `Trigger`, `Flat`, and `Graph`, plus per-channel tachometer pairing.
+- **Custom JSON Effects (`effects/*.json`)**: multi-stop gradient effects (`Wave`, `Radial`, `Pulse`, `Breathing`) hot-reloaded without recompiling.
+- **Daily-Driver Polish**: `ES / EN` bilingual UI, **Run at Startup** (`HKCU` / XDG `.desktop`), OpenRGB **Auto-Reconnect** + device selector for `ResizeZone`, profile **Export/Import/Delete**, and **2-step confirmed 1-click in-place updater**.
+- **Installers & Web Landing**: `install.bat`, `setup.ps1`, and `docs/index.html` GitHub Pages site.
+
+## [1.1.0] - 2026-11-28
+### Added
+- **Device Identify by Light Pulses & LED Chase**: 1-click `Pulse ID` and `LED Chase` to locate physical fans/strips while dimming other devices.
+- **ARGB Header & Zone Splitting + OpenRGB `ResizeZone`**: split single motherboard ARGB headers into independent virtual components on the 2D canvas with per-slice Start LED, Count, and Reverse Order.
+- **User-Space USB HID Plugins (`HidSharp`)**: drop declarative `*.json` descriptors in `devices/` for zero-driver RGB hardware support.
+- **Room & Network RGB**: native **Govee LAN (`UDP :4003`)**, **DDP (`UDP :4048`)**, **ANSI E1.31 sACN (`UDP :5568`)**, and **WLED `/json/info` auto-probe**.
+- **Pro-Grade Free Reactive Effects**: **Screen Ambience** (Windows GDI `HALFTONE` Ambilight + virtual fallback), **Audio Visualizer & Bass Pulse** (WASAPI Loopback + Cooley-Tukey FFT), **Multi-Layer Blend Modes** (`Additive`, `Screen`, `Multiply`, `Alpha`), and **Emergency Thermal Alert** (crimson RGB flash + 100% fan failsafe override).
+- **Auto-Switch by Game / App** (read-only process watcher) and **Setup Health Assistant**.
+
+## [1.0.0] - 2026-11-28
+### Added
+- Cross-platform **.NET 10 + Avalonia 11.3.23** desktop studio for Windows and Linux.
+- **SignalRGB-style 2D Spatial Canvas**: interactive `1200x700` layout with click-to-select, drag-to-move, wheel rotation, `Shift+Wheel` scaling, flip toggles, live LED dot preview, and 60 FPS differential frame dispatch.
+- **9 Built-in Spatial & Reactive Effects**: Rainbow Wave, Radial Vortex, Plasma Nebula, Breathing Gradient, Cyber Pulse, Thermal Reactive (coupled to live Fan Engine temps), RPM Vortex Sync (coupled to live fan RPM/PWM), Static Gradient, and Solid Color.
+- **OpenRGB TCP SDK Client (Protocol v4)** + optional managed headless OpenRGB process launcher + **WLED UDP DRGB** LAN backend + **7-device Virtual RGB Rig**.
+- **FanControl-style Curve Engine**: all 7 curve types (`Flat`, `Linear`, `Graph`, `Mix` with cycle detection, `Trigger` latching hysteresis, `Sync`, `AutoTarget` PI controller) plus rolling response-time window, asymmetric hysteresis, and step up/down rate limiters.
+- **Zero-Driver Hardware Reuse**: `LibreHardwareMonitorLib 0.9.6` (PawnIO-ready) on Windows, native `/sys/class/hwmon` on Linux, `VirtualThermalBackend` physics simulator (safe default mode), and `FanControl.Plugins`-compatible loader.
+- **Fan Calibration & BIOS Failsafe**: automated 0–100% start/stop threshold calibration and automatic BIOS/Auto restoration on exit, crash, or emergency button.
+- **Read-Only Conflict Guard**: non-intrusive detection of concurrent RGB/Fan utilities.
+- **1-Click GitHub Releases Updater** with strict `SHA256SUMS.txt` verification and user config preservation.

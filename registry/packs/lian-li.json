@@ -1,0 +1,109 @@
+[
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub Controller",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0x7750",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 16,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub SL",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA100",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 16,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub AL",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA101",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub SL-Infinity",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA102",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub SL V2",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA103",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 16,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub AL V2",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA104",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 20,
+    "channels": 4,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Strimer L-Connect",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA105",
+    "family": "LianLiUniHub",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 24,
+    "channels": 2
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Galahad II Trinity",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA106",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 24,
+    "channels": 2,
+    "hasFans": true
+  },
+  {
+    "vendor": "Lian Li",
+    "model": "Lian Li Uni Hub TL",
+    "vendorIdHex": "0x0CF2",
+    "productIdHex": "0xA107",
+    "family": "LianLiUniHub",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 26,
+    "channels": 4,
+    "hasFans": true
+  }
+]

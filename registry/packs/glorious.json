@@ -1,0 +1,15 @@
+[
+  {
+    "vendor": "Glorious",
+    "model": "Glorious GMMK 2 (LampArray)",
+    "vendorIdHex": "0x320F",
+    "productIdHex": "0x5044",
+    "family": "LampArray",
+    "deviceType": "Keyboard",
+    "shape": "Matrix2D",
+    "ledCount": 96,
+    "channels": 1,
+    "matrixWidth": 19,
+    "matrixHeight": 6
+  }
+]

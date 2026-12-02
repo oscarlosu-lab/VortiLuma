@@ -1,0 +1,32 @@
+name: Request Hardware Support (Fingerprint)
+description: Submit a privacy-safe VortiLuma hardware fingerprint JSON to add support for a USB RGB device, hub, GPU, or RAM kit.
+title: "[Hardware]: <Brand & Model>"
+labels: ["hardware-support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In VortiLuma -> **Hardware** tab, click **Export Hardware Fingerprint (JSON)** and paste its contents below.
+        It contains only `VID:PID`, HID usage pages, PCI IDs, and motherboard/RAM models (zero serial numbers or personal data).
+  - type: input
+    id: device_name
+    attributes:
+      label: Device Brand & Exact Model
+      placeholder: e.g. Corsair Dark Core RGB PRO SE / ASUS ROG Ryujin III
+    validations:
+      required: true
+  - type: textarea
+    id: fingerprint_json
+    attributes:
+      label: Hardware Fingerprint JSON
+      description: Paste the contents of hardware-fingerprint-*.json
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (LED count, zones, behavior)
+      placeholder: Any extra details about lighting zones or fan channels.
+    validations:
+      required: false

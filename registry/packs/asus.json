@@ -1,0 +1,167 @@
+[
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Controller",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1866",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Terminal",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1867",
+    "family": "AsusAura",
+    "deviceType": "LedStrip",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 4
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Controller",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1872",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS ROG Gladius / Strix Mouse",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1887",
+    "family": "AsusAura",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 3,
+    "channels": 1
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Addressable",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x18A3",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 2
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Addressable",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x18A5",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS ROG Chakram / Gladius II",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x18C6",
+    "family": "AsusAura",
+    "deviceType": "Mouse",
+    "shape": "SinglePoint",
+    "ledCount": 3,
+    "channels": 1
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x18F3",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard Gen2",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1939",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Addressable Controller",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x19AF",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS ROG Ryujin / AIO Controller",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x19B6",
+    "family": "AsusAura",
+    "deviceType": "Cooler",
+    "shape": "Ring",
+    "ledCount": 16,
+    "channels": 1
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard Z690/Z790",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1A52",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard AM5",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1AA6",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard Z890",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1B11",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  },
+  {
+    "vendor": "ASUS",
+    "model": "ASUS Aura Motherboard X870",
+    "vendorIdHex": "0x0B05",
+    "productIdHex": "0x1B4C",
+    "family": "AsusAura",
+    "deviceType": "Motherboard",
+    "shape": "LinearStrip",
+    "ledCount": 30,
+    "channels": 3
+  }
+]
