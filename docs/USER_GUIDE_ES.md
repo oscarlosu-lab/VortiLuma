@@ -1,11 +1,11 @@
-# VortiLuma v2.1.0 Universal — Manual de Uso (ES)
+# VortiLuma v2.1.1 Universal — Manual de Uso (ES)
 
 🌐 **Idioma:** [English](USER_GUIDE_EN.md) | **Español**
 
 ---
 
 ## 1. Visión general y arquitectura
-**VortiLuma v2.1.0 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
+**VortiLuma v2.1.1 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
 
 - **1.277 dispositivos USB integrados** en **40 familias de protocolo** + **45 packs `registry/` verificados con SHA-256**
 - **225 geometrías ARGB** con coordenadas LED 2D exactas
@@ -16,18 +16,18 @@
 ## 2. Instalación y primer arranque
 
 ### Instalador de Windows (Recomendado)
-1. Descarga `VortiLuma-Setup-2.1.0-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Descarga `VortiLuma-Setup-2.1.1-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verifica la integridad:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.1.0-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.1.1-win-x64.exe -Algorithm SHA256
    ```
 3. Ejecuta el instalador (`C:\Program Files\VortiLuma`):
    - Registra una **tarea programada elevada sin avisos UAC** (`VortiLuma_Launch`) para que los sensores PWM de placa y el bus SMBus funcionen automáticamente.
    - Guía la instalación del driver firmado **PawnIO** (`namazso/PawnIO.Setup`) si falta en el sistema.
 
 ### Versión Portable ZIP y Linux
-- **Windows Portable**: descomprime `VortiLuma-2.1.0-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
-- **Linux**: descomprime `VortiLuma-2.1.0-linux-x64.tar.gz`, configura permisos `udev` para `hwmon` / `hidraw` si no ejecutas como root y lanza `./VortiLuma`.
+- **Windows Portable**: descomprime `VortiLuma-2.1.1-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
+- **Linux**: descomprime `VortiLuma-2.1.1-linux-x64.tar.gz`, configura permisos `udev` para `hwmon` / `hidraw` si no ejecutas como root y lanza `./VortiLuma`.
 
 ---
 

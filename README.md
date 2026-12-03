@@ -16,7 +16,7 @@
 [![Tests](https://img.shields.io/badge/xUnit%20Tests-192%2F192%20PASS-22C55E)](#verification)
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/oscarlosu)
 
-> **VortiLuma v2.1.0 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,277 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
+> **VortiLuma v2.1.1 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,277 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
 
 ---
 
@@ -34,10 +34,10 @@
 
 ## Download & Install
 
-1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.1.0-win-x64.exe`** (or **`VortiLuma-2.1.0-portable-win-x64.zip`**).
+1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.1.1-win-x64.exe`** (or **`VortiLuma-2.1.1-portable-win-x64.zip`**).
 2. Verify integrity against **`SHA256SUMS.txt`** (also enforced automatically by the built-in 1-click updater):
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.1.0-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.1.1-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer — it sets up VortiLuma in `C:\Program Files\VortiLuma`, registers a zero-UAC autostart scheduled task, and guides you through installing the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if needed for motherboard sensors and SMBus RAM/Motherboard RGB.
 
@@ -47,7 +47,7 @@
 
 ## Why VortiLuma?
 
-| | Separate RGB + Fan Apps | **VortiLuma v2.1.0** |
+| | Separate RGB + Fan Apps | **VortiLuma v2.1.1** |
 |---|---|---|
 | Unified 2D RGB Canvas + Fan Curves | No | **Yes (60 FPS Avalonia Studio + 225 Component Geometries)** |
 | Personal Use | Paid tiers / locked FX | **100% Free (Non-Commercial)** |
@@ -55,7 +55,7 @@
 | Native RAM/MB SMBus & GPU I2C | Varies | **Yes (Signed PawnIO + NVIDIA NVAPI Blackwell + AMD ADL I2C)** |
 | LAN, Serial/CDC, & Game SDK Servers | Limited | **Yes (10 LAN + Art-Net/DDP/sACN + OpenRGB v3/Chroma/Webhook)** |
 | Copyright-Clean Hardware Catalog | Proprietary bundles | **1,277 Clean-Room Factual Entries (40 Families / 45 `registry/` Packs)** |
-| Automated Verification | — | **192/192 xUnit Tests + SHA-256 Releases** |
+| Automated Verification | — | **196/196 xUnit Tests + SHA-256 Releases** |
 
 ---
 
@@ -81,7 +81,7 @@
 
 ## Verification
 
-- **192/192** automated xUnit tests passing (`dotnet test -c Release`).
+- **196/196** automated xUnit tests passing (`dotnet test -c Release`).
 - Release archives and every `registry/` pack are verified via **SHA-256** (`SHA256SUMS.txt`).
 - Hardware safety policies documented in [SECURITY.md](SECURITY.md).
 

@@ -2,6 +2,16 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.1.1] - 2026-12-03
+### Fixed
+- **Corsair DRAM SMBus RGB (`NativeRamRgbBackend`)**:
+  - Replaced XOR frame checksum with standard **CRC-8/SMBUS** (`0x07`) and exact LED-count direct frame headers (`0x0A` for 10-LED Vengeance Pro / Pro SL, `0x0C` for 12-LED Dominator Platinum / Titanium, `0x06` for 6-LED RS).
+  - Implemented `0x43`/`0x44` signature + `ReadDeviceInfo` (`0x61`/`0x21`/`0x40`/`0x42`) probing across `0x58..0x5F` and `0x18..0x1F`, multi-block `0x31`/`0x32` writes, and automatic `0x90`/`0xA0` SMBus word-write fallback when block writes fail.
+- **Corsair Bragi Hubs (`CorsairBragiHubController`)**:
+  - Implemented full clean-room protocol for **iCUE LINK System Hub (`0x1B1C:0x0C3F`, 513B)** and **Commander CORE / CORE XT (`0x1B1C:0x0C2A`, 385B)** — child/port enumeration (`0x36`/`0x20`/`0x1A`), concatenated multi-chunk RGB streaming (`0x06 0x00`/`0x07 0x00`, `12 00`, 10 s keepalive for Blackout/Static), live fan RPM (`0x17`) & coolant/probe temperature (`0x21`) polling, and `SetSpeed (0x18)` PWM control with automatic pump protection.
+- **Fan & USB Hub Sync / Hygiene**:
+  - Added `UsbFanHubBackend.RegisterHubPoller` + `TopologyVersion`, channel-ID sequence synchronization in `FanControlEngine` and `MainViewModel`, combined backend status reporting, non-RGB `0x1A2C` wireless dongle inference guard, Linux CI guard on Windows-only LHM test, and **196/196** verified xUnit tests.
+
 ## [2.1.0] - 2026-12-02
 ### Added
 - **Full Clean-Room Ecosystem Expansion (40 USB Families & 1,280+ Devices)**:

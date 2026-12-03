@@ -1,11 +1,11 @@
-# VortiLuma v2.1.0 Universal — User Guide (EN)
+# VortiLuma v2.1.1 Universal — User Guide (EN)
 
 🌐 **Language:** **English** | [Español](USER_GUIDE_ES.md)
 
 ---
 
 ## 1. Overview & Architecture
-**VortiLuma v2.1.0 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
+**VortiLuma v2.1.1 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
 
 - **1,277 built-in USB devices** across **40 clean-room protocol families** + **45 SHA-256 verified `registry/` packs**
 - **225 ARGB component geometries** with exact 2D LED coordinate mapping
@@ -16,18 +16,18 @@
 ## 2. Installation & First Launch
 
 ### Windows Installer (Recommended)
-1. Download `VortiLuma-Setup-2.1.0-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Download `VortiLuma-Setup-2.1.1-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verify integrity:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.1.0-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.1.1-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer (`C:\Program Files\VortiLuma`):
    - Registers a **zero-UAC elevated scheduled task** (`VortiLuma_Launch`) so motherboard PWM sensors and SMBus RAM/Motherboard RGB work seamlessly without UAC prompts.
    - Guides installation of the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if not already present.
 
 ### Portable ZIP & Linux
-- **Windows Portable**: extract `VortiLuma-2.1.0-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
-- **Linux**: extract `VortiLuma-2.1.0-linux-x64.tar.gz`, grant `hwmon` / `hidraw` permissions via `udev` rules if running non-root, and launch `./VortiLuma`.
+- **Windows Portable**: extract `VortiLuma-2.1.1-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
+- **Linux**: extract `VortiLuma-2.1.1-linux-x64.tar.gz`, grant `hwmon` / `hidraw` permissions via `udev` rules if running non-root, and launch `./VortiLuma`.
 
 ---
 
