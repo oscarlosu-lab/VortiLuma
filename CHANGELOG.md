@@ -2,6 +2,22 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.1.2] - 2026-12-04
+### Fixed
+- **Audio Interference Prevention (`WasapiAudioSpectrumProvider`, `CanvasEngine`, `WirelessBatteryService`)**:
+  - Made Windows WASAPI Loopback capture strictly lazy/on-demand (`SetActive(bool)`), starting capture only when an `audio-*` effect or overlay is active (and not in Blackout or suspended), eliminating background Spotify/desktop audio interference.
+  - Hardened `WirelessBatteryService.IsSafeWirelessBatteryCandidate` to reject audio headsets/USB audio (`046D:0ACB` G435, `0B05:1A16`), non-`0xFF00` Logitech HID interfaces, ASUS Aura controllers, and wired Corsair cooling/lighting hubs (`1B1C:0C00..0CFF`).
+- **Windows Sleep / Resume Recovery (`SystemPowerMonitor`, `MainViewModel`, `FanControlEngine`, `CorsairBragiHubController`)**:
+  - Added `SystemPowerMonitor` (`PowrProf.dll` `PowerRegisterSuspendResumeNotification` + cross-platform wall-clock jump fallback with 8 s debounce) to suspend capture before sleep and automatically reopen fan hardware (`FanControlEngine.ReopenHardware`), rescan RGB backends, and force-flush lighting on wake (with a second 4.5 s retry for slow-enumerating USB hubs).
+  - Hardened `CorsairBragiHubController` with automatic HID stream reconnection (`TryReconnectAndReinitLocked`), 4 s RGB keepalive, clean endpoint `0x22` open/close, expanded iCUE LINK AIO/LCD revision detection, and per-channel fan release (`ReleaseFanChannel`) that preserves RGB software mode.
+- **Reliable RGB Blackout (`RgbDeviceHub`, `CanvasEngine`, `NativeGpuRgbBackend`, `MainViewModel`)**:
+  - Added `RgbDeviceHub.InvalidateFrameCache()` and 5 s `KeepaliveInterval` (updating cached frames only after successful writes), ensured `CanvasEngine` dispatches Blackout frames to hidden and unplaced devices too, zeroed the Gigabyte GPU I2C brightness byte (`0x00`) on Blackout, and added visual checked styling + status banner feedback on the Blackout toggle.
+- **PawnIO Orphaned-Service Fix, Gigabyte Blackwell I2C (`0x75`), & Truthful CPU/Calibration Guards**:
+  - Updated `PawnIoBootstrapper.IsInstalled()` and `installer/VortiLuma.iss` to require a live `\Device\PawnIO` kernel handle and `Uninstall\PawnIO` registration so an orphaned stopped `Services\PawnIO` key never skips installation or breaks CPU sensors / SMBus RAM RGB; `InstallPawnIoDriverAsync` now also triggers hardware reopen + rescan immediately.
+  - Added `NativeGpuRgbBackend.BuildGigabyteBlackwellBlockPayload` (`0x75`, `cmd 0x16`, 63-byte block) for Gigabyte RTX 50-series GPUs, eliminating NvAPI I2C circuit-breaker trips.
+  - Added Commander CORE XT (`1B1C:0C2A`) LED port power-enable (`0x14`), port type configuration (`0x1E`), and LED power reset (`0x15 0x01`) sequence so connected RGB fan ports illuminate immediately.
+  - Prevented `MainViewModel` from mirroring GPU temperature onto the `CPU` badge when no CPU sensor exists (`CPU --`), added a clear PawnIO/CPU-sensor message before calibration starts, and verified **206/206** xUnit tests.
+
 ## [2.1.1] - 2026-12-03
 ### Fixed
 - **Corsair DRAM SMBus RGB (`NativeRamRgbBackend`)**:
