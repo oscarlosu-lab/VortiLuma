@@ -2,6 +2,30 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.2.0] - 2026-12-08
+### Added
+- **Zero-RPM gate (per channel, opt-in)**: below its stop point a fan rests at 0 %, restarts only once the request reaches its start point, and holds its state in between. Never applies to pumps, graphics cards (their driver owns zero-RPM) or channels with a safe floor.
+- **RPM-true output (per channel, opt-in)**: with a calibration response map, the requested percentage is a share of the fan's maximum RPM (50 % = half its measured top speed), translated to the duty that gives it.
+- **Calibration response map**: calibration records the settled RPM for every duty it measures and saves it with the thresholds; the stop point is refined in 1 % steps.
+- **Fan health**: a fan turning below 70 % of its calibrated speed for 30 s raises a "degraded" warning (bearing, dust or intake), cleared after 10 s back above 80 %; it never changes thresholds or curves.
+- **4-Wave Clean-Room Universal Protocol Hardening Campaign**:
+  - **Wave 1 (USB Cooling & RGB Hubs)**: hardened protocol contracts across Corsair Bragi / iCUE LINK, Corsair Legacy, Lian Li Uni Hub, NZXT Hue 2 / Kraken, Thermaltake, Aqua Computer, Arctic Fan Hub, Nollie ARGB, Cooler Master, and AIO Cooling Hubs.
+  - **Wave 2 (Motherboards, GPUs, RAM & SMBus/I2C)**: `GuardedSmbus` thread safety + ENE `0x80A0=0xAA` / EVGA `0x90` / Gigabyte `0xAA` write-protect blocks; `AmdAdlI2cTransport` locking & `ReadByte`/`ReadRaw`; ASUS Aura USB `0xFF72` + `EC B0`/`EC 3B`; MSI Mystic Light (`185`/`162`/`112`/`761`B); Gigabyte Fusion 2 USB; ASRock Polychrome; ENE / Corsair Vengeance Pro SL / Kingston Fury / Crucial Ballistix / Patriot Viper RAM SMBus; NVIDIA NVAPI (incl. Gigabyte RTX 5070 Blackwell `0x75` cmd `0x16`) + AMD ADL GPU I2C.
+  - **Wave 3 (26 USB Peripheral Protocols & Catalog)**: hardened Razer (91B CRC), Logitech HID++ 2.0 (20B `0x11` + flash-save disable), INSTANT (8B), HyperX, SteelSeries, OpenRGB QMK Rev D + VialRGB (protecting VIA keymap EEPROM), Wooting RGB565, Roccat Burst, Alienware hardcoded `0x27` (`SET_COLOR` — eliminates `0xFF` flash-erase hazard), Sony DualSense/DS4, Zalman, Creative G6, Turtle Beach, Fnatic, Mountain, DRGB, HYTE, LG UltraGear, Anne Pro 2, and X56 HOTAS; refused unsafe Glorious/Sinowealth & GenericPeripheralHid probes; catalog expanded to **1,287 devices across 40 protocol families (45 `registry/` packs)**.
+  - **Wave 4 (Resilience, Sleep/Resume, Blackout, Thermal Fail-Safe, LampArray & PawnIO Security)**:
+    - `SystemPowerMonitor` monotonic interrupt-time sleep detection + native PowrProf callback exception guard + `PBT_APMRESUMEAUTOMATIC (0x0012)` + isolated per-subscriber invocation.
+    - `MainViewModel` serialized `_rescanGate`, `WriteBlockReason` gating during power transitions, epoch-coalesced resume, and bounded `DisposeAsync` shutdown.
+    - `RgbDeviceHub` & `CanvasEngine` `_stepGate` frame serialization, per-device dispatch fault isolation + exponential backoff, complete Blackout on all devices, and cache-generation protection.
+    - `HidLampArrayController` & `HidReportPort` dynamic `0x21` (`LampId`) MultiUpdate batch sizing, `LevelCount` scaling, `Intensity=0` Blackout (including intensity-only lamps), `250 ms` HID timeouts, and thread-safe `Dispose`.
+    - `HidPluginBackend` `NeverTouch` blocking on custom JSON plugins, fail-closed `IsProtectedHid`, `_lock` synchronization, and fault eviction; SMBus/GPU backend locking & empty-frame Blackout fixes.
+    - `UsbFanHubBackend` + `FanControlEngine` sensor/RPM TTL eviction, `100 %` `ThermalEmergency` fail-safe for USB cooling channels on sensor loss, `15 s` post-resume learning pause, `NaN`/finite threshold guards, `LibreHardwareMonitorBackend` `"Intel Arc"` & null-reading safety, and `LinuxHwmonBackend` `255` PWM fail-safe.
+    - `AuthenticodeVerifier` exact OID `2.5.4.10 == "namazso"` RDN + chain revocation checks, and `PawnIoBootstrapper` HTTPS GitHub allowlist, 64 MiB cap, and SHA-256 read-only handle verification (**261/261** verified xUnit tests).
+
+### Fixed
+- **Runaway stall learning**: graphics cards are kicked but never taught thresholds, a fan kicked from rest gets 6 s to report RPM, learned stop points are capped at 60 % and a fan stopped on purpose is not taken for a stall when it restarts. Settings schema 9 drops learned graphics-card thresholds and runaway stop points.
+- **Curve smoothing** keeps its averaging window at the first/last curve point instead of restarting from a single reading.
+- **Calibration** waits for 3 steady readings (2 % or 20 RPM) and for a fan to really rest before measuring its start point, and keeps start ≥ stop + 5 %.
+
 ## [2.1.2] - 2026-12-04
 ### Fixed
 - **Audio Interference Prevention (`WasapiAudioSpectrumProvider`, `CanvasEngine`, `WirelessBatteryService`)**:

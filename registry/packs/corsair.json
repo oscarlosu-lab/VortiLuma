@@ -824,11 +824,11 @@
     "model": "Corsair Commander Pro",
     "vendorIdHex": "0x1B1C",
     "productIdHex": "0x1D00",
-    "family": "CorsairBragi",
+    "family": "CorsairLegacy",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
-    "channels": 4,
+    "channels": 2,
     "hasFans": true,
     "hasTempSensors": true
   },
@@ -848,11 +848,13 @@
     "model": "Corsair Spec Omega Case",
     "vendorIdHex": "0x1B1C",
     "productIdHex": "0x1D04",
-    "family": "CorsairBragi",
+    "family": "CorsairLegacy",
     "deviceType": "Unknown",
     "shape": "LinearStrip",
     "ledCount": 16,
-    "channels": 1
+    "channels": 2,
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Corsair",

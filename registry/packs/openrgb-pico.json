@@ -59,8 +59,8 @@
     "model": "nerdytec CYKEY QMK ANSI Keyboard",
     "vendorIdHex": "0x16D0",
     "productIdHex": "0x12AF",
-    "family": "SrgbModsUsb",
-    "deviceType": "Motherboard",
+    "family": "QmkRgb",
+    "deviceType": "Keyboard",
     "shape": "LinearStrip",
     "ledCount": 30,
     "channels": 2
@@ -70,8 +70,8 @@
     "model": "nerdytec CYKEY QMK ISO Keyboard",
     "vendorIdHex": "0x16D0",
     "productIdHex": "0x12B0",
-    "family": "SrgbModsUsb",
-    "deviceType": "Motherboard",
+    "family": "QmkRgb",
+    "deviceType": "Keyboard",
     "shape": "LinearStrip",
     "ledCount": 30,
     "channels": 2

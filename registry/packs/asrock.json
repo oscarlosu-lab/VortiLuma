@@ -15,7 +15,7 @@
     "model": "Asrock Monitor Controller",
     "vendorIdHex": "0x26CE",
     "productIdHex": "0x01C4",
-    "family": "AsrockPolychrome",
+    "family": "LampArray",
     "deviceType": "Motherboard",
     "shape": "LinearStrip",
     "ledCount": 30,

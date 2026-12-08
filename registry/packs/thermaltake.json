@@ -4,56 +4,65 @@
     "model": "ThermalTake Argent Mouse Bungee",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x8020",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Mouse",
     "shape": "SinglePoint",
     "ledCount": 4,
-    "channels": 1
+    "channels": 1,
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake Argent MP1 Mousepad",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x9011",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Mousemat",
     "shape": "LinearStrip",
     "ledCount": 15,
-    "channels": 1
+    "channels": 1,
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake DPSG PSU",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x2329",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake Argent E1 Headphone Stand",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x8002",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Headset",
     "shape": "SinglePoint",
     "ledCount": 2,
-    "channels": 1
+    "channels": 1,
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake Argent HS1 Headphone Stand",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x8022",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Headset",
     "shape": "SinglePoint",
     "ledCount": 2,
-    "channels": 1
+    "channels": 1,
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
@@ -204,24 +213,26 @@
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x232C",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x232D",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
@@ -300,144 +311,156 @@
     "model": "Thermaltake 3.9\\",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x233D",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219A",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219B",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219C",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219D",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219E",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox Pacific",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x219F",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x232E",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x233A",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x2332",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake LedBox",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x2339",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",
     "model": "ThermalTake Level 20 Desk",
     "vendorIdHex": "0x264A",
     "productIdHex": "0x07D1",
-    "family": "Thermaltake",
+    "family": "LampArray",
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true
+    "hasFans": false,
+    "hasTempSensors": false
   },
   {
     "vendor": "Thermaltake",

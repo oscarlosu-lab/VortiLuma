@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedUtc": "2026-12-04T18:00:13.4672956+00:00",
+  "updatedUtc": "2026-12-08T06:51:04.3583327+00:00",
   "packs": [
     {
       "id": "a4tech",
@@ -18,8 +18,8 @@
         "0x187C"
       ],
       "file": "packs/alienware.json",
-      "sha256": "b2afbc8a9dda6d504fcfad5f1aac967a86bd0edb77cfd9beb3b2b735dd48bf5b",
-      "deviceCount": 4
+      "sha256": "bbe005325348563569952e46046c34a4cb3f1a76603c2f406252b2c3bc5ef265",
+      "deviceCount": 5
     },
     {
       "id": "anne-pro",
@@ -46,8 +46,8 @@
         "0x0C70"
       ],
       "file": "packs/aqua-computer.json",
-      "sha256": "29a4736834e067ec12352fde39587cae833b5d71b8b06c8926f9118aca4458b5",
-      "deviceCount": 4
+      "sha256": "f05309c54e53682e4454b4ec0a7bc6bd1c35ec3d4f7488c3752dff0144e313c8",
+      "deviceCount": 6
     },
     {
       "id": "arctic",
@@ -64,7 +64,7 @@
         "0x26CE"
       ],
       "file": "packs/asrock.json",
-      "sha256": "ef7de7f0c0f2badcd721dbfe42bd6830bb49cd58fdffb391810dc8eceeb568ab",
+      "sha256": "04bde1f084b2a1b2e5dcab617cde27aa639e905973178e585159109d65201984",
       "deviceCount": 2
     },
     {
@@ -73,8 +73,8 @@
         "0x0B05"
       ],
       "file": "packs/asus.json",
-      "sha256": "f0447d8dd771d3d6f43e8f94e98cd6c26cb8ebd025d756ed7a1daf03fe47c24e",
-      "deviceCount": 109
+      "sha256": "0b03c6fde14076862c82a55c874da70be6384b4a2270ca99541dfec7702f50fa",
+      "deviceCount": 111
     },
     {
       "id": "cooler-master",
@@ -91,7 +91,7 @@
         "0x1B1C"
       ],
       "file": "packs/corsair.json",
-      "sha256": "1f3182b827da5bbfc1d31bd71bc3c0a35d8156d7e5fcb5a19b6aab3ceb66c591",
+      "sha256": "d952872afb9bdbad1a08c110aaefec6c253ae4a6f2f7e93504d69b08d62f2192",
       "deviceCount": 197
     },
     {
@@ -100,8 +100,8 @@
         "0x041E"
       ],
       "file": "packs/creative.json",
-      "sha256": "4aee631b64c7feb3d587efb5d83888fd85152850595ea1cf0f7e2ed05616cbe8",
-      "deviceCount": 1
+      "sha256": "2325cc3d4da58265e411e2107ed5b4eec188ab524dc3b13bed1580bcb324b282",
+      "deviceCount": 2
     },
     {
       "id": "dareu",
@@ -137,7 +137,7 @@
         "0x0FD9"
       ],
       "file": "packs/elgato.json",
-      "sha256": "6cd97c3123ff067a779d773129153d920854e15f7bbb5d400deefc6fe7f15de9",
+      "sha256": "deeccf36cbdfa2dd12587eb5876c2359ff17c7dfdfb9aa995cb9f20932c9ded3",
       "deviceCount": 4
     },
     {
@@ -166,8 +166,8 @@
         "0x1044"
       ],
       "file": "packs/gigabyte.json",
-      "sha256": "9bdcca4438575385d4c6374935ec6897c4fda0dfa7dfcdb9d5053a453160ec55",
-      "deviceCount": 13
+      "sha256": "ba4fe87050e1e642b3f89a8fff72cb1dcd01bf74cc4949b5c696588ed1934c65",
+      "deviceCount": 14
     },
     {
       "id": "glorious",
@@ -176,7 +176,7 @@
         "0x320F"
       ],
       "file": "packs/glorious.json",
-      "sha256": "fa2f36f983e9bc7e8905960aaa3f90ab922fe866a853b774a27b5392bd4ebf55",
+      "sha256": "c4f86498f65fa340cb4f3a34cc99128e68f33d2902852e723dcf982eb017d2e6",
       "deviceCount": 42
     },
     {
@@ -195,7 +195,7 @@
         "0x3402"
       ],
       "file": "packs/hyte.json",
-      "sha256": "6249e6382f02ae1bcfbea2f92dd4de6c76bc30519de1ad3fd63a0205f2874911",
+      "sha256": "7966068f2307a40e63b9a56c01cca3581e0419b3fb0c605e97fec869b40f0e1f",
       "deviceCount": 3
     },
     {
@@ -232,8 +232,8 @@
         "0x0CF2"
       ],
       "file": "packs/lian-li.json",
-      "sha256": "2ce88e8825bd3c3468678b7ad4bd78d7993cd59eff5707255375ee069c19427c",
-      "deviceCount": 19
+      "sha256": "b2ad782cabe6b100b2938ab24660e91d655d7d3e75e239bf19b2a8ddbdd6a3de",
+      "deviceCount": 20
     },
     {
       "id": "logitech",
@@ -271,7 +271,7 @@
         "0x1770"
       ],
       "file": "packs/msi.json",
-      "sha256": "e22416e2d0fb2e5b2634bf7851460cb1b9ba564eef2e51c5fcfe2692adc848d0",
+      "sha256": "28793b5c65e85ca86efc1cd2f160d41137aada12e65e3d6cb87b279013862faa",
       "deviceCount": 48
     },
     {
@@ -279,11 +279,12 @@
       "vendorIdsHex": [
         "0x16D2",
         "0x16D5",
-        "0x3061"
+        "0x3061",
+        "0x3A59"
       ],
       "file": "packs/nollie.json",
-      "sha256": "8a37a9e1858edccfa46782fdeef85e42e96983f35301eec738a8d1dc504dba49",
-      "deviceCount": 11
+      "sha256": "1fe8180c11801fb7d6e95b7bfa9450a1907f29f9b2a253c7abb6a3389cfe072a",
+      "deviceCount": 12
     },
     {
       "id": "nzxt",
@@ -291,7 +292,7 @@
         "0x1E71"
       ],
       "file": "packs/nzxt.json",
-      "sha256": "1a5849e7d2024230d352aa30bf723226c3c4d728388a756e7586f6a4fb9330b3",
+      "sha256": "c081ee91355462bc8af55081ebe78a6ffa32d2e2cbf14755b23fa0601b1ce6b2",
       "deviceCount": 45
     },
     {
@@ -300,7 +301,7 @@
         "0x16D0"
       ],
       "file": "packs/openrgb-pico.json",
-      "sha256": "4d6b023efb322138aba593c8e391df3bd6111d454572a4b2751470dfbfcf2661",
+      "sha256": "cd631ac91638fb87f43d7ceb7e841b09d0ba87c96760f4e3fc854caccf2100c8",
       "deviceCount": 9
     },
     {
@@ -414,7 +415,7 @@
         "0x264A"
       ],
       "file": "packs/thermaltake.json",
-      "sha256": "769e3fb5a9fc762cc3712316505c25deb84e562452c1763dd23753099d446062",
+      "sha256": "28af978fd9c54a9d6fc0e07ffc2943c5b098c7c72a7e66148ec50fb50f09b841",
       "deviceCount": 40
     },
     {
@@ -423,8 +424,8 @@
         "0x10F5"
       ],
       "file": "packs/turtle-beach.json",
-      "sha256": "40b7e582ddab8a39ecf2b404b886d646d7331d96573d79a6bef690a2b89c8b6b",
-      "deviceCount": 11
+      "sha256": "38563d0ce7ac60fc77d084a51fd9718ea574d8a0ab386d8f9c75b4f044237951",
+      "deviceCount": 12
     },
     {
       "id": "wooting",

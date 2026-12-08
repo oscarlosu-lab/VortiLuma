@@ -9,7 +9,7 @@
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true,
+    "hasFans": false,
     "hasTempSensors": true
   },
   {
@@ -22,7 +22,7 @@
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
-    "hasFans": true,
+    "hasFans": false,
     "hasTempSensors": true
   },
   {
@@ -34,7 +34,7 @@
     "deviceType": "Cooler",
     "shape": "Ring",
     "ledCount": 20,
-    "channels": 4,
+    "channels": 2,
     "hasFans": true,
     "hasTempSensors": true
   },
@@ -48,6 +48,32 @@
     "shape": "Ring",
     "ledCount": 20,
     "channels": 4,
+    "hasFans": false,
+    "hasTempSensors": true
+  },
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer Quadro",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF00D",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "LinearStrip",
+    "ledCount": 90,
+    "channels": 4,
+    "hasFans": true,
+    "hasTempSensors": true
+  },
+  {
+    "vendor": "Aqua Computer",
+    "model": "Aqua Computer Octo",
+    "vendorIdHex": "0x0C70",
+    "productIdHex": "0xF011",
+    "family": "AquaComputer",
+    "deviceType": "Cooler",
+    "shape": "LinearStrip",
+    "ledCount": 90,
+    "channels": 8,
     "hasFans": true,
     "hasTempSensors": true
   }

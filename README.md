@@ -12,11 +12,11 @@
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4)](#download--install)
 [![Linux](https://img.shields.io/badge/Linux-x64-FCC624)](#download--install)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)](#key-features)
-[![Devices](https://img.shields.io/badge/Catalog-1277%20Devices-3EE08F)](#verified-device-registry)
-[![Tests](https://img.shields.io/badge/xUnit%20Tests-192%2F192%20PASS-22C55E)](#verification)
+[![Devices](https://img.shields.io/badge/Catalog-1287%20Devices-3EE08F)](#verified-device-registry)
+[![Tests](https://img.shields.io/badge/xUnit%20Tests-261%2F261%20PASS-22C55E)](#verification)
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/oscarlosu)
 
-> **VortiLuma v2.1.2 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,277 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
+> **VortiLuma v2.2.0 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,287 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
 
 ---
 
@@ -34,10 +34,10 @@
 
 ## Download & Install
 
-1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.1.2-win-x64.exe`** (or **`VortiLuma-2.1.2-portable-win-x64.zip`**).
+1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.2.0-win-x64.exe`** (or **`VortiLuma-2.2.0-portable-win-x64.zip`**).
 2. Verify integrity against **`SHA256SUMS.txt`** (also enforced automatically by the built-in 1-click updater):
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.1.2-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.2.0-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer — it sets up VortiLuma in `C:\Program Files\VortiLuma`, registers a zero-UAC autostart scheduled task, and guides you through installing the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if needed for motherboard sensors and SMBus RAM/Motherboard RGB.
 
@@ -47,15 +47,15 @@
 
 ## Why VortiLuma?
 
-| | Separate RGB + Fan Apps | **VortiLuma v2.1.2** |
+| | Separate RGB + Fan Apps | **VortiLuma v2.2.0** |
 |---|---|---|
 | Unified 2D RGB Canvas + Fan Curves | No | **Yes (60 FPS Avalonia Studio + 225 Component Geometries)** |
 | Personal Use | Paid tiers / locked FX | **100% Free (Non-Commercial)** |
 | USB Hub Fans + RGB on Same Handle | Often split or broken | **Yes (`UsbFanHubBackend` + `HidSharp` + AIO Hubs)** |
 | Native RAM/MB SMBus & GPU I2C | Varies | **Yes (Signed PawnIO + NVIDIA NVAPI Blackwell + AMD ADL I2C)** |
 | LAN, Serial/CDC, & Game SDK Servers | Limited | **Yes (10 LAN + Art-Net/DDP/sACN + OpenRGB v3/Chroma/Webhook)** |
-| Copyright-Clean Hardware Catalog | Proprietary bundles | **1,277 Clean-Room Factual Entries (40 Families / 45 `registry/` Packs)** |
-| Automated Verification | — | **206/206 xUnit Tests + SHA-256 Releases** |
+| Copyright-Clean Hardware Catalog | Proprietary bundles | **1,287 Clean-Room Factual Entries (40 Families / 45 `registry/` Packs)** |
+| Automated Verification | — | **261/261 xUnit Tests + SHA-256 Releases** |
 
 ---
 
@@ -81,7 +81,7 @@
 
 ## Verification
 
-- **206/206** automated xUnit tests passing (`dotnet test -c Release`).
+- **261/261** automated xUnit tests passing (`dotnet test -c Release`).
 - Release archives and every `registry/` pack are verified via **SHA-256** (`SHA256SUMS.txt`).
 - Hardware safety policies documented in [SECURITY.md](SECURITY.md).
 
