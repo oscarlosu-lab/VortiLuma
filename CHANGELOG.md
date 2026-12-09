@@ -2,6 +2,11 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.2.1] - 2026-12-08
+### Fixed
+- **Intel RST/VMD Storage-Probe BSOD Guard (`LibreHardwareMonitorBackend`)**: Added automatic detection of `iaStorVD` / `iaStorAC` storage drivers (`IsIntelRstVmdPresent()`) to keep `Computer.IsStorageEnabled = false` even when storage monitoring is opted in, preventing `KERNEL_SECURITY_CHECK_FAILURE` / BSODs on Intel VMD/RST systems.
+- **Unbounded Sensor History Memory Leak (`LibreHardwareMonitorBackend`)**: Explicitly set `ValuesTimeWindow = TimeSpan.Zero` across LibreHardwareMonitor sensor ring buffers, keeping long-running daemon RAM flat (**266/266** verified xUnit tests).
+
 ## [2.2.0] - 2026-12-08
 ### Added
 - **Zero-RPM gate (per channel, opt-in)**: below its stop point a fan rests at 0 %, restarts only once the request reaches its start point, and holds its state in between. Never applies to pumps, graphics cards (their driver owns zero-RPM) or channels with a safe floor.

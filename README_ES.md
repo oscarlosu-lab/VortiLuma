@@ -13,10 +13,10 @@
 [![Linux](https://img.shields.io/badge/Linux-x64-FCC624)](#descarga-e-instalación)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)](#características-principales)
 [![Dispositivos](https://img.shields.io/badge/Cat%C3%A1logo-1287%20Dispositivos-3EE08F)](#registro-de-dispositivos-verificado)
-[![Tests](https://img.shields.io/badge/Tests%20xUnit-261%2F261%20PASS-22C55E)](#verificación)
+[![Tests](https://img.shields.io/badge/Tests%20xUnit-266%2F266%20PASS-22C55E)](#verificación)
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/oscarlosu)
 
-> **VortiLuma v2.2.0 Universal** es un estudio unificado multiplataforma (Windows y Linux), gratuito para uso personal y *clean-room*, de **Iluminación RGB Espacial 2D y Control de Ventiladores** desarrollado en **.NET 10** y **Avalonia UI 11**. Reemplaza utilidades separadas en una sola app independiente, **sin plugins con copyright de terceros**, **sin drivers kernel propios sin firmar**, con **1.287 dispositivos USB integrados en 40 familias**, **45 packs `registry/` verificados con SHA-256**, **225 geometrías ARGB**, **Serial/CDC + 10 protocolos LAN + Art-Net + Auto-Descubrimiento**, **servidores OpenRGB SDK v3 y Razer Chroma REST SDK**, **Placa/RAM SMBus con PawnIO**, **GPU I2C NVIDIA NVAPI (incl. Blackwell) + AMD ADL**, **telemetría LCD WinUSB/Serie**, **batería inalámbrica** y **control PWM de hubs USB/AIO**.
+> **VortiLuma v2.2.1 Universal** es un estudio unificado multiplataforma (Windows y Linux), gratuito para uso personal y *clean-room*, de **Iluminación RGB Espacial 2D y Control de Ventiladores** desarrollado en **.NET 10** y **Avalonia UI 11**. Reemplaza utilidades separadas en una sola app independiente, **sin plugins con copyright de terceros**, **sin drivers kernel propios sin firmar**, con **1.287 dispositivos USB integrados en 40 familias**, **45 packs `registry/` verificados con SHA-256**, **225 geometrías ARGB**, **Serial/CDC + 10 protocolos LAN + Art-Net + Auto-Descubrimiento**, **servidores OpenRGB SDK v3 y Razer Chroma REST SDK**, **Placa/RAM SMBus con PawnIO**, **GPU I2C NVIDIA NVAPI (incl. Blackwell) + AMD ADL**, **telemetría LCD WinUSB/Serie**, **batería inalámbrica** y **control PWM de hubs USB/AIO**.
 
 ---
 
@@ -34,10 +34,10 @@
 
 ## Descarga e Instalación
 
-1. Ve a la **[Última Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** y descarga **`VortiLuma-Setup-2.2.0-win-x64.exe`** (o **`VortiLuma-2.2.0-portable-win-x64.zip`**).
+1. Ve a la **[Última Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** y descarga **`VortiLuma-Setup-2.2.1-win-x64.exe`** (o **`VortiLuma-2.2.1-portable-win-x64.zip`**).
 2. Verifica la integridad con **`SHA256SUMS.txt`** (también comprobado automáticamente por el actualizador en 1 clic):
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.0-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.2.1-win-x64.exe -Algorithm SHA256
    ```
 3. Ejecuta el instalador — instala VortiLuma en `C:\Program Files\VortiLuma`, registra el inicio automático sin avisos UAC y te guía para instalar el driver firmado **PawnIO** (`namazso/PawnIO.Setup`) si hace falta para sensores de placa y RAM/placa SMBus.
 
@@ -47,7 +47,7 @@
 
 ## ¿Por qué VortiLuma?
 
-| | Apps separadas de RGB + Fans | **VortiLuma v2.2.0** |
+| | Apps separadas de RGB + Fans | **VortiLuma v2.2.1** |
 |---|---|---|
 | Lienzo RGB 2D + Curvas de Fans unificados | No | **Sí (Estudio Avalonia 60 FPS + 225 Geometrías)** |
 | Uso personal | Planes de pago / efectos bloqueados | **100 % Gratis (Uso No Comercial)** |
@@ -55,7 +55,7 @@
 | RAM/Placa SMBus y GPU I2C nativos | Variable | **Sí (PawnIO firmado + NVIDIA Blackwell + AMD ADL I2C)** |
 | LAN, Serie/CDC y Servidores SDK de juegos | Limitado | **Sí (10 LAN + Art-Net/DDP/sACN + OpenRGB v3/Chroma/Webhook)** |
 | Catálogo hardware limpio de copyright | Packs propietarios | **1.287 entradas *clean-room* (40 familias / 45 packs `registry/`)** |
-| Verificación automatizada | — | **261/261 Tests xUnit + Releases SHA-256** |
+| Verificación automatizada | — | **266/266 Tests xUnit + Releases SHA-256** |
 
 ---
 
@@ -81,7 +81,7 @@
 
 ## Verificación
 
-- **261/261** pruebas unitarias xUnit superadas (`dotnet test -c Release`).
+- **266/266** pruebas unitarias xUnit superadas (`dotnet test -c Release`).
 - Archivos de release y cada pack de `registry/` verificados mediante **SHA-256** (`SHA256SUMS.txt`).
 - Políticas de seguridad hardware documentadas en [SECURITY_ES.md](SECURITY_ES.md).
 
