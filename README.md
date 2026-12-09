@@ -7,7 +7,7 @@
 🌐 **Language:** **English** | [Español](README_ES.md) · 📖 **[User Guide (EN)](docs/USER_GUIDE_EN.md)** | **[Manual de Uso (ES)](docs/USER_GUIDE_ES.md)**
 
 [![Release](https://img.shields.io/github/v/release/oscarlosu-lab/VortiLuma?color=00F0FF&label=release)](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/oscarlosu-lab/VortiLuma/total?color=A855F7)](https://github.com/oscarlosu-lab/VortiLuma/releases)
+[![Downloads](https://img.shields.io/github/downloads/oscarlosu-lab/VortiLuma/total?style=flat-square&logo=github&color=A855F7&label=Downloads)](https://github.com/oscarlosu-lab/VortiLuma/releases)
 [![License: Non-Commercial](https://img.shields.io/badge/license-Non--Commercial-FFB820)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4)](#download--install)
 [![Linux](https://img.shields.io/badge/Linux-x64-FCC624)](#download--install)
