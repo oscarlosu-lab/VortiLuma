@@ -2,6 +2,26 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.2.2] - 2026-12-26
+### Security
+- **Elevated Path & ACL Hardening (`PathTrustGuard`, `DownloadDirectory`, `StartupService`, `PawnIoBootstrapper`, `GitHubUpdateService`, `PawnIoSmbusTransport`)**:
+  - Added `PathTrustGuard` validating privileged Windows owners (`SYSTEM` / `Administrators` / `TrustedInstaller`), rejecting null DACLs, non-admin write/control ACEs (skipping `INHERIT_ONLY_ACE`), reparse points/symlinks, and multiple hard links; added atomic UTF-8 no-BOM file writers (`WriteAllTextAtomicSafe` / `WriteAllBytesAtomicSafeAsync`) for settings, logs, synced registry packs, and hardware fingerprint exports.
+  - Added `DownloadDirectory.CreateTrustedForExecution()` so elevated Windows execution paths create admin-only CSPRNG staging folders and never fall back to user-writable `%TEMP%`.
+  - Hardened `StartupService` with exact `<Command>` XML parsing (`MatchesTaskExecutableXml`) plus `IsTrustedAdminOnlyPath` checks, and CSPRNG `FileMode.CreateNew` task XML creation.
+  - Hardened `GitHubUpdateService` with strict HTTPS `github.com` release URL allowlist, 256 MiB package cap, `IncrementalHash` + `CryptographicOperations.FixedTimeEquals`, and elevated ACL verification prior to launching updates.
+  - Hardened `PawnIoModule.Load` (reparse/hardlink/2 MiB size/Program Files ACL checks) and bounded the global SMBus mutex wait to `500 ms` to prevent deadlocks from hung third-party monitors.
+  - Hardened `CustomEffectLoader` with `SHA256SUMS.txt` manifest verification (`LoadFromDirectoryVerified`, `WriteSha256Manifest`), symlink/reparse rejection, and a `256 KiB` file-size cap.
+### Added
+- **Live 3-Band Musical Palette (`audio-multiband-zones`)**: Added `SimpleFft.ComputeThreeBandEnergies` (Bass/Mids/Treble) and `MidEnergy` / `TrebleEnergy` default properties on `IAudioSpectrumProvider`, mapping palette colors 1/2/3 to three live spatial zones.
+- **MP4 / WebM Video Mapped onto 2D LED Canvas (`video-canvas`, `SystemVideoFrameSource`)**: Added out-of-process system `ffmpeg` decoding using `ArgumentList` (zero shell interpolation), strict format/path validation, shared bilinear sampling (`SampleFrameBilinear`), automatic suspension on blackout/display-off/suspend/exit, per-profile `VideoEffectFilePath` persistence, and file picker controls in `RgbCanvasView`.
+- **OLED Burn-In Protection (`DeviceLcdBackend`, `LcdScreenConfig`)**: Added deterministic periodic pixel shift (`ComputePixelShift`) plus multiplicative brightness dimmer and RGB tint (`ApplyDimAndTint`) for secondary OLED/LCD telemetry frames.
+- **Display-Off Pause & Clean LED Blackout (`SystemPowerMonitor`, `RgbDeviceHub`, `CanvasEngine`, `App`)**: Added Windows `GUID_CONSOLE_DISPLAY_STATE` and Linux DRM DPMS detection to pause RGB/capture/background polling when monitors turn off (keeping fans untouched), bounded parallel `FlushBlackoutAllAsync` on shutdown/suspend (`TransientBlackout` preserves saved user Blackout state), POSIX `SIGTERM`/`SIGINT` handling on Linux, and `TaskScheduler.UnobservedTaskException` safety.
+- **Session-Only Transient Sensor Error Silencing (`FanControlEngine`)**: Added `SilenceTransientErrorsUntilRestart` (never persisted to disk) to suppress transient error banners until restart while always keeping `ResetToAuto` and `100 %` thermal emergency overrides active.
+- **Non-Clipping Update Notice**: Added compact top-bar update pill (`NavigateToUpdatesCommand`), `MinWidth="120"` action buttons, and scrollable release notes (`MaxHeight="150"`).
+### Fixed
+- **VRAM & Background Timer Release (`SignalCanvasControl`, `DashboardView`, `RgbCanvasView`, `MainWindow`)**: Dispose `_backdropBitmap` and stop UI preview timers immediately when minimized, hidden to tray, or launched with `--minimized` (without global working-set trimmers).
+- **LHM Node Fault Backoff & Linux CI Guard (`LibreHardwareMonitorBackend`)**: Added explicit `ShouldEnableMemorySensors() => false` invariant, per-node exponential fault backoff (`5s -> 15s -> 30s`), and isolated the Windows-only `LibreHardwareMonitorBackend` constructor in Linux CI tests (**287/287** verified xUnit tests).
+
 ## [2.2.1] - 2026-12-08
 ### Fixed
 - **Intel RST/VMD Storage-Probe BSOD Guard (`LibreHardwareMonitorBackend`)**: Added automatic detection of `iaStorVD` / `iaStorAC` storage drivers (`IsIntelRstVmdPresent()`) to keep `Computer.IsStorageEnabled = false` even when storage monitoring is opted in, preventing `KERNEL_SECURITY_CHECK_FAILURE` / BSODs on Intel VMD/RST systems.

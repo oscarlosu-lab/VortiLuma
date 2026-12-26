@@ -21,7 +21,9 @@ VortiLuma uses strictly clean-room user-space protocols and signed/standard syst
 
 ## 2. System & Protocol Interoperability
 - **PawnIO & PawnIO.Modules (Signed External Ring-0 Driver for Windows)**
-  - `LibreHardwareMonitorLib` and `PawnIoSmbusTransport` rely on the signed PawnIO driver and signed SMBus modules (`SmbusI801`, `SmbusIntelSkylakeIMC`, `SmbusPIIX4`, `SmbusNCT6793`) from `namazso/PawnIO.Setup` (https://pawnio.eu).
+  - `LibreHardwareMonitorLib` and `PawnIoSmbusTransport` rely on the signed PawnIO driver and signed SMBus modules (`SmbusI801.bin`, `SmbusIntelSkylakeIMC.bin`, `SmbusPIIX4.bin`, `SmbusNCT6793.bin`) from `namazso/PawnIO.Setup` (https://pawnio.eu).
+  - Bundled module release: **PawnIO.Modules v0.2.12** (2026-11-17) — exact source tag: https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.12 (LGPL-2.1 / GPL-2.0).
+  - Security & Anti-Cheat Note: Compatible with Windows HVCI (Memory Integrity) and UEFI Secure Boot; some third-party kernel anti-cheats (e.g., FACEIT / Vanguard) may restrict or flag ring-0 I/O drivers depending on system policy.
 - **NVIDIA NVAPI (`nvapi64.dll` I2C Interface)**
   - Official user-mode NVIDIA display driver library loaded dynamically on Windows for native GPU I2C RGB control across board partners.
 - **Linux `hwmon` Sysfs Interface (`/sys/class/hwmon`)**

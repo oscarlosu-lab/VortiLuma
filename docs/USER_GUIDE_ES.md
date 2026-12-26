@@ -1,11 +1,11 @@
-# VortiLuma v2.2.1 Universal — Manual de Uso (ES)
+# VortiLuma v2.2.2 Universal — Manual de Uso (ES)
 
 🌐 **Idioma:** [English](USER_GUIDE_EN.md) | **Español**
 
 ---
 
 ## 1. Visión general y arquitectura
-**VortiLuma v2.2.1 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
+**VortiLuma v2.2.2 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
 
 - **1.287 dispositivos USB integrados** en **40 familias de protocolo** + **45 packs `registry/` verificados con SHA-256**
 - **225 geometrías ARGB** con coordenadas LED 2D exactas
@@ -16,18 +16,18 @@
 ## 2. Instalación y primer arranque
 
 ### Instalador de Windows (Recomendado)
-1. Descarga `VortiLuma-Setup-2.2.1-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Descarga `VortiLuma-Setup-2.2.2-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verifica la integridad:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.1-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.2.2-win-x64.exe -Algorithm SHA256
    ```
 3. Ejecuta el instalador (`C:\Program Files\VortiLuma`):
    - Registra una **tarea programada elevada sin avisos UAC** (`VortiLuma_Launch`) para que los sensores PWM de placa y el bus SMBus funcionen automáticamente.
    - Guía la instalación del driver firmado **PawnIO** (`namazso/PawnIO.Setup`) si falta en el sistema.
 
 ### Versión Portable ZIP y Linux
-- **Windows Portable**: descomprime `VortiLuma-2.2.1-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
-- **Linux**: descomprime `VortiLuma-2.2.1-linux-x64.tar.gz`, configura permisos `udev` para `hwmon` / `hidraw` si no ejecutas como root y lanza `./VortiLuma`.
+- **Windows Portable**: descomprime `VortiLuma-2.2.2-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
+- **Linux**: descomprime `VortiLuma-2.2.2-linux-x64.tar.gz`, configura permisos `udev` para `hwmon` / `hidraw` si no ejecutas como root y lanza `./VortiLuma`.
 
 ---
 
@@ -56,7 +56,8 @@
 3. **División de cabeceras ARGB y 225 Geometrías**:
    - Selecciona una cabecera ARGB, elige un componente del **Catálogo de Geometrías ARGB (225)** (ventiladores, tiras, bloques AIO, cables strimer, depósitos) y pulsa **+Añadir Geometría** para mapear sus coordenadas LED 2D reales.
 4. **Localización física**: usa **Pulse ID** o **LED Chase** para hacer parpadear un dispositivo o recorrer sus LEDs uno a uno.
-5. **Biblioteca de efectos**: `Solid Color`, `Rainbow Wave`, `Radial Vortex`, `Thermal Reactive`, `Audio FFT`, `Bass Pulse`, `Screen Ambience`, `Neon Shift`, `Side to Side`, `Keystroke Ripple` (onda reactiva por zona QWERTY sin registrar texto ni pulsaciones), `Game: Health`, `Game: Ammo` y efectos JSON propios.
+5. **Biblioteca de efectos**: `Solid Color`, `Rainbow Wave`, `Radial Vortex`, `Thermal Reactive`, `Audio FFT`, `Bass Pulse`, `Audio Multiband Zones` (graves, medios y agudos mapeados a los colores 1/2/3), `Screen Ambience`, `Video Ambience (MP4)` (requiere `ffmpeg` del sistema; reproduce `.mp4`/`.webm`/`.mkv`/`.mov`/`.m4v`/`.gif` sobre el lienzo 2D), `Neon Shift`, `Side to Side`, `Keystroke Ripple` (onda reactiva por zona QWERTY sin registrar texto ni pulsaciones), `Game: Health`, `Game: Ammo` y efectos JSON propios (con verificación opcional `SHA256SUMS.txt` y límite de 256 KiB).
+6. **Controles de energía y estabilidad** *(Perfiles y Ajustes)*: `Pausar RGB y captura cuando se apaga la pantalla`, `Apagar LEDs limpiamente al cerrar o suspender` y la opción de sesión `Silenciar errores transitorios de sensores hasta reiniciar` (nunca desactiva la liberación a BIOS ni la emergencia térmica al 100 %). Las pantallas OLED secundarias incluyen además desplazamiento periódico de píxeles, dimmer y tinte RGB configurables.
 
 ---
 

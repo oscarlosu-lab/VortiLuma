@@ -1,11 +1,11 @@
-# VortiLuma v2.2.1 Universal — User Guide (EN)
+# VortiLuma v2.2.2 Universal — User Guide (EN)
 
 🌐 **Language:** **English** | [Español](USER_GUIDE_ES.md)
 
 ---
 
 ## 1. Overview & Architecture
-**VortiLuma v2.2.1 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
+**VortiLuma v2.2.2 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
 
 - **1,287 built-in USB devices** across **40 clean-room protocol families** + **45 SHA-256 verified `registry/` packs**
 - **225 ARGB component geometries** with exact 2D LED coordinate mapping
@@ -16,18 +16,18 @@
 ## 2. Installation & First Launch
 
 ### Windows Installer (Recommended)
-1. Download `VortiLuma-Setup-2.2.1-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Download `VortiLuma-Setup-2.2.2-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verify integrity:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.1-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.2.2-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer (`C:\Program Files\VortiLuma`):
    - Registers a **zero-UAC elevated scheduled task** (`VortiLuma_Launch`) so motherboard PWM sensors and SMBus RAM/Motherboard RGB work seamlessly without UAC prompts.
    - Guides installation of the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if not already present.
 
 ### Portable ZIP & Linux
-- **Windows Portable**: extract `VortiLuma-2.2.1-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
-- **Linux**: extract `VortiLuma-2.2.1-linux-x64.tar.gz`, grant `hwmon` / `hidraw` permissions via `udev` rules if running non-root, and launch `./VortiLuma`.
+- **Windows Portable**: extract `VortiLuma-2.2.2-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
+- **Linux**: extract `VortiLuma-2.2.2-linux-x64.tar.gz`, grant `hwmon` / `hidraw` permissions via `udev` rules if running non-root, and launch `./VortiLuma`.
 
 ---
 
@@ -56,7 +56,8 @@
 3. **ARGB Header Splitting & 225 Geometries**:
    - Select a motherboard/hub ARGB header, choose a component from **Component Geometry Catalog (225)** (fans, strips, AIO blocks, strimer cables, reservoirs), and click **+Add Geometry** to map exact 2D LED coordinates.
 4. **Hardware Location**: click **Pulse ID** or **LED Chase** to flash a physical device or walk its LEDs one by one.
-5. **Effects Library**: `Solid Color`, `Rainbow Wave`, `Radial Vortex`, `Thermal Reactive`, `Audio FFT`, `Bass Pulse`, `Screen Ambience`, `Neon Shift`, `Side to Side`, `Keystroke Ripple` (privacy-safe QWERTY zone ripple — zero keystroke logging), `Game: Health`, `Game: Ammo`, and custom JSON effects.
+5. **Effects Library**: `Solid Color`, `Rainbow Wave`, `Radial Vortex`, `Thermal Reactive`, `Audio FFT`, `Bass Pulse`, `Audio Multiband Zones` (Bass/Mids/Treble mapped to palette colors 1/2/3), `Screen Ambience`, `Video Ambience (MP4)` (requires system `ffmpeg`, plays `.mp4`/`.webm`/`.mkv`/`.mov`/`.m4v`/`.gif` mapped onto the 2D canvas), `Neon Shift`, `Side to Side`, `Keystroke Ripple` (privacy-safe QWERTY zone ripple — zero keystroke logging), `Game: Health`, `Game: Ammo`, and custom JSON effects (with optional `SHA256SUMS.txt` manifest verification and 256 KiB cap).
+6. **Power & Stability Controls** *(Profiles & Settings)*: `Pause RGB & capture when display turns off`, `Blackout LEDs cleanly on exit or suspend`, and session-only `Silence transient sensor errors until restart` (never disables BIOS fan releases or thermal emergency overrides). OLED secondary screens also include configurable periodic pixel shift, brightness dimmer, and RGB tint.
 
 ---
 
