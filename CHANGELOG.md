@@ -2,6 +2,20 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.2.3] - 2026-12-27
+### Security
+- **Strict Install-Directory ACL Hardening (`PathTrustGuard`, `Program`, `VortiLuma.iss`, `SetupHealthService`, `HardwareView`)**:
+  - Kept all `PathTrustGuard` ACL and ownership validation rules intact with zero user-SID exceptions.
+  - Added `--harden-install-dir` executed in Inno Setup `ssPostInstall` (before `--register-tasks` and `--install-pawnio`), guarded by `CanAttemptInstallHardening` (Windows, elevated, under `Program Files`, non-reparse root, and `VortiLuma.exe` marker check).
+  - Hardened handle verification with `GetFinalPathNameByHandleW` (`MatchesExpectedFinalPath`) against intermediate junction swaps, two-phase `SeTakeOwnershipPrivilege`/`SeRestorePrivilege` reclaim on `ERROR_ACCESS_DENIED`, explicit fail-closed reporting when skipping reparse points or multi-hardlink files, protected DACL reset to `SYSTEM` / `Administrators` Full Control and `Users` / `All Application Packages` Read & Execute, and re-verification via `IsTrustedAdminOnlyPath`.
+  - Surfaced unsafe install-folder ACLs in **Devices & Drivers** with a 1-click **Repair Permissions** button when running elevated under `Program Files`.
+- **Pinned Official PawnIO SMBus Module Hashes (`PawnIoSmbusTransport`)**: Added `IsTrustedShippedModuleHash` pinning exact SHA-256 digests (`FixedTimeEquals`) for `SmbusI801.bin`, `SmbusIntelSkylakeIMC.bin`, `SmbusPIIX4.bin`, and `SmbusNCT6793.bin` alongside existing reparse, hardlink, size, and ACL checks.
+### Fixed
+- **False Resume Loop Eliminated (`SystemPowerMonitor`)**: Moved `QueryInterruptTime` and `QueryUnbiasedInterruptTime` P/Invokes from `kernel32.dll` to `KernelBase.dll`, corrected `QueryInterruptTime` return signature to `void`, and added `IsInterruptTimeAvailable`.
+- **Off-UI Hardware Rescan (`MainViewModel`)**: Moved backend connection calls off the UI thread inside `Task.Run` in `RescanNativeHardwareAsync`, applied RGB access flags under `_rescanGate`, and guarded semaphore/cancellation edge cases during shutdown and concurrent rescans.
+- **On-Disk Debug Log Flushing (`DebugLog`, `MainViewModel`)**: Added `FlushToDisk()` (after header writes and at least every 2 s), `Close()`, `EmergencyShutdownCleanup()` flush, `DisposeAsync()` close, and pre-assignment `candidatePath` validation so logs never stay `0 bytes` on disk while open.
+- **Logitech HID++ Long Interface Selection (`PeripheralUsbControllers`)**: Added strict `IsLogitechHidppLongInterface` matching `(0xFF00, 0x0002, 20)` and `(0xFF43, 0x0202, 20)` while rejecting `out 32` / `out 7` interfaces (eliminating `Función incorrecta` open failures on `046D:C539` Lightspeed receivers; **292/292** verified xUnit tests).
+
 ## [2.2.2] - 2026-12-26
 ### Security
 - **Elevated Path & ACL Hardening (`PathTrustGuard`, `DownloadDirectory`, `StartupService`, `PawnIoBootstrapper`, `GitHubUpdateService`, `PawnIoSmbusTransport`)**:
