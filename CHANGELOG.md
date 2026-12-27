@@ -2,6 +2,13 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.2.4] - 2026-12-27
+### Fixed
+- **Win32 `SetSecurityInfo` `READ_CONTROL` ACL Hardening (`PathTrustGuard`)**: Added `READ_CONTROL (0x00020000)` and `FILE_READ_ATTRIBUTES (0x00000080)` to handle creation in `ApplySecurityOnVerifiedHandle` (required by Windows when computing `PROTECTED_DACL` / `UNPROTECTED_DACL` inheritance), enabled `SeBackupPrivilege` alongside `SeTakeOwnershipPrivilege`/`SeRestorePrivilege`, and extracted `ApplyHardenedDaclTree` + `TryReadWindowsAces` without relaxing any ACL or ownership validation rules. Added a real Windows integration test clearing explicit non-admin `Modify` ACEs on both the root and inheritance-protected children.
+- **PawnIO Non-Elevated Diagnostics (`PawnIoSmbusTransport`)**: Captured the Win32 error code when opening `\Device\PawnIO` so `Win32 5` reports `PawnIO access denied (requires Administrator privileges): no SMBus (Win32 5)` instead of `driver not present`.
+- **Installer Hardening Diagnostics (`Program`)**: Wrote the exact failure reason to `stderr` when `--harden-install-dir` returns exit code `1`.
+- **CI Stability (`Wave1HubProtocolContractTests`)**: Replaced `Task.Run(...).Wait(2s)` with a dedicated background `Thread` + `ManualResetEventSlim` (`5s` timeout) to avoid ThreadPool starvation false negatives on 2-core Windows CI runners (**294/294** verified xUnit tests).
+
 ## [2.2.3] - 2026-12-27
 ### Security
 - **Strict Install-Directory ACL Hardening (`PathTrustGuard`, `Program`, `VortiLuma.iss`, `SetupHealthService`, `HardwareView`)**:
