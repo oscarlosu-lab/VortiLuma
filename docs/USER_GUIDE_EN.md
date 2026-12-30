@@ -1,11 +1,11 @@
-# VortiLuma v2.2.4 Universal — User Guide (EN)
+# VortiLuma v2.3.0 Universal — User Guide (EN)
 
 🌐 **Language:** **English** | [Español](USER_GUIDE_ES.md)
 
 ---
 
 ## 1. Overview & Architecture
-**VortiLuma v2.2.4 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
+**VortiLuma v2.3.0 Universal** is a 100% standalone, clean-room **2D Spatial RGB + Fan Curve Control Studio** for Windows 10/11 (x64) and Linux (x64). It runs in **.NET 10 + Avalonia UI 11** with zero third-party copyrighted plugin packs and zero unsigned custom kernel drivers.
 
 - **1,287 built-in USB devices** across **40 clean-room protocol families** + **45 SHA-256 verified `registry/` packs**
 - **225 ARGB component geometries** with exact 2D LED coordinate mapping
@@ -16,18 +16,18 @@
 ## 2. Installation & First Launch
 
 ### Windows Installer (Recommended)
-1. Download `VortiLuma-Setup-2.2.4-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Download `VortiLuma-Setup-2.3.0-win-x64.exe` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verify integrity:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.3.0-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer (`C:\Program Files\VortiLuma`):
    - Registers a **zero-UAC elevated scheduled task** (`VortiLuma_Launch`) so motherboard PWM sensors and SMBus RAM/Motherboard RGB work seamlessly without UAC prompts.
    - Guides installation of the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if not already present.
 
 ### Portable ZIP & Linux
-- **Windows Portable**: extract `VortiLuma-2.2.4-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
-- **Linux**: extract `VortiLuma-2.2.4-linux-x64.tar.gz`, grant `hwmon` / `hidraw` permissions via `udev` rules if running non-root, and launch `./VortiLuma`.
+- **Windows Portable**: extract `VortiLuma-2.3.0-portable-win-x64.zip` and run `VortiLuma.exe` (elevate once if controlling motherboard PWM/SMBus).
+- **Linux**: extract `VortiLuma-2.3.0-linux-x64.tar.gz`, install `packaging/linux/99-vortiluma.rules` (or click **Export udev Rules** in **Devices & Drivers**) for non-root `hidraw` access, and launch `./VortiLuma` or `./vortiluma-cli`.
 
 ---
 
@@ -61,9 +61,9 @@
 
 ---
 
-## 6. Fan Curve Studio (7 Curve Types)
+## 6. Fan Curve Studio (8 Curve Types)
 Open **Fan Control** to configure motherboard, GPU, and USB hub channels:
-- **7 Curve Types**:
+- **8 Curve Types**:
   1. `Graph` (multi-point with `Linear`, `Smooth`, `Stepped`, or `Curved` power strength)
   2. `Linear` (min/max temp → min/max PWM)
   3. `Mix` (`Max`, `Min`, `Average`, `Sum`, `Subtract` across multiple curves — ideal for Case Fans = `Max(CPU, GPU)`)
@@ -71,6 +71,7 @@ Open **Fan Control** to configure motherboard, GPU, and USB hub channels:
   5. `Sync` (follow another channel with fixed or proportional offset)
   6. `Flat` (constant % — ideal for AIO pumps)
   7. `AutoTarget` (PI controller with anti-windup holding a target temperature)
+  8. `Delta` (temperature-difference `primary - reference` curve for custom loops/AIOs with configurable ambient fallback `25 °C` and 10 s lost-sensor fail-safe)
 - **Signal Conditioning**:
   - **Per-Tick Memoization**: shared curves (e.g., `fans-gpu` across dual GPU fans + `Mix` case fans) evaluate strictly once per second so ramp limits stay exact.
   - **Directional Asymmetric Hysteresis**: tracks monotonic heat-up/cooldown smoothly while rejecting small temperature oscillations.
@@ -101,7 +102,11 @@ Open **Devices & Drivers**:
 
 ---
 
-## 9. Troubleshooting
+## 9. Headless CLI Daemon (`vortiluma-cli`), 15 Languages & Troubleshooting
+- **Headless CLI Daemon (`vortiluma-cli`)**: zero-UI-dependency daemon supporting `--profile <name>`, `--config <path>`, `--live`, `--monitor-only` (default safe mode), `--once`, `--list-devices`, `--diagnose`, `--diagnose-json`, `--export-udev <path>`, `--version`, and `--help`. On `SIGTERM`/`SIGINT`, it cleanly blacks out LEDs (if enabled) and returns all fans to BIOS/Auto. Linux `systemd` template: `packaging/linux/vortiluma-cli.service`.
+- **Advanced Capture Modes (`Settings → Advanced`)**: choose `Auto`, `Dxgi` (HDR tone-mapping with automatic `Gdi` fallback), `Gdi`, or `PipeWire` (`pw-record` / `grim` on Linux) for screen and audio capture.
+- **15 Languages & Quick Toggle**: VortiLuma ships embedded translations for `en`, `es`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (full RTL), `ru`, `it`, `id`, `tr`, and `pl` with system auto-detection and an always-visible **`EN ↔ System`** quick toggle button.
+- **1-Click Zero-Leak Diagnostics**: click **1-Click Diagnostics** in **Devices & Drivers** or **Settings** (or run `vortiluma-cli --diagnose` / `--diagnose-json`) to generate a read-only Markdown/JSON report with masked serials and zero local paths/IPs/tokens, copy it to clipboard, and open a pre-filled GitHub Issue.
 - **Motherboard PWM or SMBus RAM not detected**: ensure **PawnIO** is installed (**Install Signed PawnIO Driver** in **Devices & Drivers**) and VortiLuma is running elevated (**Admin**).
 - **Another RGB app is open**: close conflicting third-party RGB/fan suites so USB/SMBus handles do not contend.
 - **Debug logs**: enable **Debug mode** in **Devices & Drivers** and click **Open log folder**.

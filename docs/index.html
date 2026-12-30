@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VortiLuma: 2D Spatial RGB &amp; Fan Curve Control Studio</title>
-  <meta name="description" content="Free standalone 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM." />
+  <meta name="description" content="Free standalone 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 8-curve PWM." />
   <meta name="keywords" content="VortiLuma, OpenRGB alternative, FanControl alternative, 2D spatial RGB, ARGB control Windows Linux, PWM fan curve, PawnIO SMBus RAM, NVAPI GPU RGB, Corsair iCUE, Razer Chroma, Lian Li, NZXT, WLED, Avalonia" />
   <meta name="author" content="oscarlosu-lab" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -17,20 +17,20 @@
   <meta property="og:site_name" content="VortiLuma" />
   <meta property="og:url" content="https://oscarlosu-lab.github.io/VortiLuma/" />
   <meta property="og:title" content="VortiLuma: 2D Spatial RGB &amp; Fan Curve Control Studio" />
-  <meta property="og:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM." />
+  <meta property="og:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 8-curve PWM." />
   <meta property="og:image" content="https://oscarlosu-lab.github.io/VortiLuma/images/hero-banner.png" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="es_ES" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VortiLuma: 2D Spatial RGB &amp; Fan Curve Control Studio" />
-  <meta name="twitter:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 7-curve PWM." />
+  <meta name="twitter:description" content="Universal 2D Spatial RGB &amp; Fan Curve Control Studio for Windows &amp; Linux - 1,287+ devices (45 packs), PawnIO SMBus RAM, NVAPI GPU I2C &amp; 8-curve PWM." />
   <meta name="twitter:image" content="https://oscarlosu-lab.github.io/VortiLuma/images/hero-banner.png" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VortiLuma","softwareVersion":"2.2.4","operatingSystem":"Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","url":"https://oscarlosu-lab.github.io/VortiLuma/","downloadUrl":"https://github.com/oscarlosu-lab/VortiLuma/releases/latest","license":"https://github.com/oscarlosu-lab/VortiLuma/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"oscarlosu-lab","url":"https://github.com/oscarlosu-lab"},"description":"Universal 2D Spatial RGB & Fan Curve Control Studio for Windows and Linux."}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VortiLuma","softwareVersion":"2.3.0","operatingSystem":"Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","url":"https://oscarlosu-lab.github.io/VortiLuma/","downloadUrl":"https://github.com/oscarlosu-lab/VortiLuma/releases/latest","license":"https://github.com/oscarlosu-lab/VortiLuma/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"oscarlosu-lab","url":"https://github.com/oscarlosu-lab"},"description":"Universal 2D Spatial RGB & Fan Curve Control Studio for Windows and Linux."}
   </script>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <style>
-    /* Hallmark · VortiLuma v2.2.4 landing stylesheet */
+    /* Hallmark · VortiLuma v2.3.0 landing stylesheet */
     :root {
       --bg: #0b0f17;
       --card: #121824;
@@ -130,7 +130,7 @@
 
     <section class="hero">
       <img class="banner" src="images/hero-banner.png" alt="VortiLuma Banner">
-      <div class="badge" id="badge">v2.2.4 Universal / Windows &amp; Linux / Clean-Room Native</div>
+      <div class="badge" id="badge">v2.3.0 Universal / Windows &amp; Linux / Clean-Room Native</div>
       <h1>VortiLuma</h1>
       <p class="sub" id="subtitle">
         2D Spatial RGB and Fan Control Studio for 1,287 devices.
@@ -152,15 +152,15 @@
         </div>
         <div class="card">
           <h3 id="c2t">2D Spatial Canvas &amp; Pulse ID</h3>
-          <p id="c2d">Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Includes multiband audio zones, MP4 video canvas via ffmpeg, and Pulse ID.</p>
+          <p id="c2d">Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Includes DXGI HDR &amp; PipeWire capture, multiband audio, MP4 video canvas, and Pulse ID.</p>
         </div>
         <div class="card">
           <h3 id="c3t">Motherboard + GPU + USB Hub Fans</h3>
-          <p id="c3d">LibreHardwareMonitor/PawnIO + hwmon + USB hubs with 7 hardened curves, display-off pause, clean LED shutdown, ACL hardening, PANIC 100%, and BIOS failsafe.</p>
+          <p id="c3d">LibreHardwareMonitor/PawnIO + hwmon + USB hubs with 8 curves (incl. Delta water-air), headless vortiluma-cli, udev rules, zero-ghost tray, PANIC 100%, and BIOS failsafe.</p>
         </div>
         <div class="card">
-          <h3 id="c4t">SDK Servers, LAN &amp; Verification</h3>
-          <p id="c4d">OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), CSRF-hardened Webhook (:9089), 10 LAN protocols + Art-Net, OLED LCD protection, and 294/294 verified xUnit tests.</p>
+          <h3 id="c4t">SDK Servers, 15 Languages &amp; Diagnostics</h3>
+          <p id="c4d">OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), Webhook (:9089), 15 languages (incl. Arabic RTL), 1-click Zero-Leak Diagnostics, and 312/312 verified xUnit tests.</p>
         </div>
       </div>
     </section>
@@ -170,7 +170,7 @@
       <div class="shots">
         <div class="shot-card"><img src="images/screenshot-dashboard.png" alt="Studio Dashboard"><p id="s1">Studio Dashboard &amp; Live 60s Telemetry</p></div>
         <div class="shot-card"><img src="images/screenshot-canvas.png" alt="2D Spatial RGB Canvas"><p id="s2">2D Spatial RGB Canvas &amp; 225 Component Geometries</p></div>
-        <div class="shot-card"><img src="images/screenshot-fans.png" alt="Fan Curve Studio"><p id="s3">Hardened 7-Curve Fan &amp; Pump Studio</p></div>
+        <div class="shot-card"><img src="images/screenshot-fans.png" alt="Fan Curve Studio"><p id="s3">Hardened 8-Curve Fan, Delta &amp; Pump Studio</p></div>
         <div class="shot-card"><img src="images/screenshot-hardware.png" alt="Devices and Registry"><p id="s4">Universal Drivers &amp; SHA-256 Registry Sync</p></div>
       </div>
     </section>
@@ -184,11 +184,11 @@
 
     <section class="section">
       <h2 id="buildTitle">Download &amp; Verify (SHA-256)</h2>
-      <pre># 1. Download VortiLuma-Setup-2.2.4-win-x64.exe &amp; SHA256SUMS.txt from GitHub Releases
+      <pre># 1. Download VortiLuma-Setup-2.3.0-win-x64.exe &amp; SHA256SUMS.txt from GitHub Releases
 # 2. Verify SHA-256 integrity
-Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
+Get-FileHash .\VortiLuma-Setup-2.3.0-win-x64.exe -Algorithm SHA256
 # 3. Install &amp; launch (zero-UAC task + signed PawnIO driver)
-.\VortiLuma-Setup-2.2.4-win-x64.exe</pre>
+.\VortiLuma-Setup-2.3.0-win-x64.exe</pre>
     </section>
 
     <footer>
@@ -205,7 +205,7 @@ Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
   <script>
     const i18n = {
       en: {
-        badge: "v2.2.4 Universal / Windows & Linux / Clean-Room Native",
+        badge: "v2.3.0 Universal / Windows & Linux / Clean-Room Native",
         subtitle: "2D Spatial RGB and Fan Control Studio for 1,287 devices.",
         ctaDl: "Download Latest Release",
         ctaGuide: "User Guide",
@@ -214,22 +214,22 @@ Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
         c1t: "Universal Clean-Room Engine",
         c1d: "1,287 built-in USB devices across 40 families + 45 SHA-256 verified registry/ packs covering ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, Wooting, QMK, LampArray, RAM/MB SMBus, and NVIDIA/AMD GPU I2C.",
         c2t: "2D Spatial Canvas & Pulse ID",
-        c2d: "Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Includes multiband audio zones, MP4 video canvas via ffmpeg, and Pulse ID.",
+        c2d: "Place, rotate, scale, and split ARGB headers into 225 exact 2D component geometries. Includes DXGI HDR & PipeWire capture, multiband audio, MP4 video canvas, and Pulse ID.",
         c3t: "Motherboard + GPU + USB Hub Fans",
-        c3d: "LibreHardwareMonitor/PawnIO + hwmon + USB hubs with 7 hardened curves, display-off pause, clean LED shutdown, ACL hardening, PANIC 100%, and BIOS failsafe.",
-        c4t: "SDK Servers, LAN & Verification",
-        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), CSRF-hardened Webhook (:9089), 10 LAN protocols + Art-Net, OLED LCD protection, and 294/294 verified xUnit tests.",
+        c3d: "LibreHardwareMonitor/PawnIO + hwmon + USB hubs with 8 curves (incl. Delta water-air), headless vortiluma-cli, udev rules, zero-ghost tray, PANIC 100%, and BIOS failsafe.",
+        c4t: "SDK Servers, 15 Languages & Diagnostics",
+        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), Webhook (:9089), 15 languages (incl. Arabic RTL), 1-click Zero-Leak Diagnostics, and 312/312 verified xUnit tests.",
         shotsTitle: "Live Studio Screenshots",
         s1: "Studio Dashboard & Live 60s Telemetry",
         s2: "2D Spatial RGB Canvas & 225 Component Geometries",
-        s3: "Hardened 7-Curve Fan & Pump Studio",
+        s3: "Hardened 8-Curve Fan, Delta & Pump Studio",
         s4: "Universal Drivers & SHA-256 Registry Sync",
         dedTitle: "Special Dedication",
         dedBody: "Dedicated to my friend and brother Blaserd, who inspired the original idea that brought VortiLuma to life.",
         buildTitle: "Download & Verify (SHA-256)"
       },
       es: {
-        badge: "v2.2.4 Universal / Windows y Linux / Nativo Clean-Room",
+        badge: "v2.3.0 Universal / Windows y Linux / Nativo Clean-Room",
         subtitle: "Estudio RGB Espacial 2D y Ventiladores para 1.287 dispositivos.",
         ctaDl: "Descargar Última Release",
         ctaGuide: "Manual de Uso",
@@ -238,15 +238,15 @@ Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
         c1t: "Motor Universal Clean-Room",
         c1d: "1.287 dispositivos USB en 40 familias + 45 packs registry/ verificados con SHA-256 para ASUS, MSI, Gigabyte, ASRock, Corsair Bragi/iCUE LINK/PRO, Lian Li, NZXT, Razer, Logitech, SteelSeries, HyperX, Wooting, QMK, LampArray, RAM/Placa SMBus y GPU I2C NVIDIA/AMD.",
         c2t: "Canvas Espacial 2D y Pulse ID",
-        c2d: "Coloca, rota, escala y divide cabeceras ARGB en 225 geometrías 2D exactas. Incluye audio multibanda, vídeo MP4 vía ffmpeg y Pulse ID.",
+        c2d: "Coloca, rota, escala y divide cabeceras ARGB en 225 geometrías 2D exactas. Incluye captura DXGI HDR y PipeWire, audio multibanda, vídeo MP4 y Pulse ID.",
         c3t: "Fans Placa + GPU + Hubs USB",
-        c3d: "LibreHardwareMonitor/PawnIO + hwmon + hubs USB con 7 curvas, pausa sin pantalla, apagado limpio de LEDs, ACL endurecidas, PÁNICO 100% y restauración BIOS.",
-        c4t: "Servidores SDK, LAN y Verificación",
-        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), Webhook anti-CSRF (:9089), 10 protocolos LAN + Art-Net, protección OLED LCD y 294/294 tests xUnit verificados.",
+        c3d: "LibreHardwareMonitor/PawnIO + hwmon + hubs USB con 8 curvas (incl. Delta agua-aire), demonio vortiluma-cli, reglas udev, bandeja sin ventana fantasma, PÁNICO 100% y restauración BIOS.",
+        c4t: "Servidores SDK, 15 Idiomas y Diagnóstico",
+        c4d: "OpenRGB v3 (:6742), Chroma REST (:54235), CS2/Dota 2 GSI (:9088), Webhook (:9089), 15 idiomas (incl. árabe RTL), diagnóstico 1-clic Zero-Leak y 312/312 tests xUnit verificados.",
         shotsTitle: "Capturas del Estudio en Vivo",
         s1: "Panel Principal y Telemetría 60s",
         s2: "Lienzo RGB 2D y 225 Geometrías ARGB",
-        s3: "Estudio de 7 Curvas y Bomba AIO",
+        s3: "Estudio de 8 Curvas, Delta y Bomba AIO",
         s4: "Drivers Universales y Registro SHA-256",
         dedTitle: "Mención Especial",
         dedBody: "Dedicado a mi amigo y hermano Blaserd, quien inspiró la idea original que dio vida a VortiLuma.",

@@ -27,7 +27,20 @@ provide clear, prominent attribution to the original author:
   - In documentation / README / UI "About" screens: credit
     "oscarlosu-lab (https://github.com/oscarlosu-lab)".
 
-4. No Warranty & No Liability
+4. Strict Prohibition on AI Training, Copying, and Replication (Author Exclusivity)
+No third party, organization, or automated system — including large language models
+(LLMs), AI coding assistants, autonomous agents, code-generation tools, crawlers, or
+Text and Data Mining (TDM) pipelines — may copy, scrape, ingest, index, train or
+fine-tune models on, translate, reimplement ("clean-room" or otherwise via AI), or
+replicate this software, its source code, architecture, protocols, or assets, in
+whole or in part, without explicit prior written authorization signed by
+oscarlosu-lab.
+The author (oscarlosu-lab) exclusively retains all rights to use AI systems with
+this codebase. Pursuant to Article 4(3) of EU Directive 2019/790 (CDSM) and
+equivalent laws worldwide, the author expressly reserves all Text and Data Mining
+(TDM) rights.
+
+5. No Warranty & No Liability
 THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE

@@ -2,6 +2,22 @@
 
 All notable changes to **VortiLuma** are documented in this file.
 
+## [2.3.0] - 2026-12-28
+### Added
+- **Temperature-Difference (`Delta`) Fan Curve (`FanCurveType.Delta`, 8th curve type)**: Differential primary-minus-reference curve with configurable ambient fallback (`25 °C`), 10 s lost-sensor fail-safe, interactive `0..40°Δ` curve editor, and live delta readout.
+- **Hardware-Accelerated Capture (`WindowsDxgiScreenSource`, `PipeWireCaptureSources`, `CaptureSourceFactory`)**: Windows DXGI Desktop Duplication (`IDXGIOutput5::DuplicateOutput1` / `IDXGIOutput1::DuplicateOutput`) with HDR (`R16G16B16A16_Float` / `R10G10B10A2_UNorm`) tone-mapping, 3 s retry cooldown, and automatic GDI fallback; Linux PipeWire audio (`pw-record`) + Wayland `grim` screen capture; Advanced capture mode selectors in Settings (`SchemaVersion 9 → 10`).
+- **Headless CLI Daemon (`VortiLuma.Cli` / `vortiluma-cli`)**: Zero-UI-dependency CLI (`--profile`, `--config`, `--live`, `--monitor-only` safe default, `--once`, `--list-devices`, `--diagnose`, `--diagnose-json`, `--export-udev`, `--version`, `--help`) with graceful `SIGTERM`/`SIGINT` blackout + BIOS fan restore, plus documented `packaging/linux/vortiluma-cli.service`.
+- **Linux `hidraw` / `udev` Automation (`LinuxUdevRuleGenerator`)**: Deterministic `packaging/linux/99-vortiluma.rules` generated from `HardwareCatalog` (strictly excluding `ProtectedDevices` and `NeverTouch`), Linux `hidraw` readiness check in `SetupHealthService`, and 1-click **Export udev Rules** action in **Devices & Drivers**.
+- **1-Click Zero-Leak Diagnostics (`DiagnosticReportService`)**: Read-only Markdown/JSON diagnostic generator masking serials and omitting paths, usernames, private IPs, and tokens, with clipboard copy and pre-filled GitHub Issue link in **Devices & Drivers** and **Settings**.
+- **Global 15-Language i18n (`UiStrings`, `Localization/Locales/*.json`)**: Embedded dictionaries for `en`, `es`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (full RTL `FlowDirection`), `ru`, `it`, `id`, `tr`, `pl` with system auto-detection and an always-visible `EN ↔ System` quick toggle button.
+- **Average CPU Clock Telemetry (`LibreHardwareMonitorBackend`, `FanControlEngine`)**: Added `cpu:avg_clock` average clock telemetry sensor.
+### Fixed
+- **Post-Resume Outlier Filter (`LibreHardwareMonitorBackend`)**: Added a 5 s post-resume power wake-spike filter rejecting single-tick `>= 450 W` transients without clamping real sustained loads, using atomic tick reads (`Volatile.Read`/`Write`).
+- **Zero-Ghost-Window Tray Startup (`StartupWindowPolicy`, `App`, `MainWindow`)**: Lazy `MainWindow` creation on `--minimized` with `ShutdownMode.OnExplicitShutdown` eliminating the Win32 `160×28` floating minimized titlebar above the taskbar, `Hide()` before `ShowInTaskbar = false` on tray minimize, and Linux trayless/Wayland fallback (`IsLinuxTrayLikelyAvailable` + `CanMinimizeToTrayOnClose`) so the app stays reachable in the taskbar when no tray host is present (**312/312** verified xUnit tests).
+### Credits
+- **FanControl (`Rem0o`)**: concept inspiration for `Delta` temperature-difference fan curves.
+- **OpenRGB**: Linux `udev` `hidraw`/`uaccess` rule format conventions.
+
 ## [2.2.4] - 2026-12-27
 ### Fixed
 - **Win32 `SetSecurityInfo` `READ_CONTROL` ACL Hardening (`PathTrustGuard`)**: Added `READ_CONTROL (0x00020000)` and `FILE_READ_ATTRIBUTES (0x00000080)` to handle creation in `ApplySecurityOnVerifiedHandle` (required by Windows when computing `PROTECTED_DACL` / `UNPROTECTED_DACL` inheritance), enabled `SeBackupPrivilege` alongside `SeTakeOwnershipPrivilege`/`SeRestorePrivilege`, and extracted `ApplyHardenedDaclTree` + `TryReadWindowsAces` without relaxing any ACL or ownership validation rules. Added a real Windows integration test clearing explicit non-admin `Modify` ACEs on both the root and inheritance-protected children.

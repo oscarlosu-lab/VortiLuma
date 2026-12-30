@@ -13,10 +13,10 @@
 [![Linux](https://img.shields.io/badge/Linux-x64-FCC624)](#download--install)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)](#key-features)
 [![Devices](https://img.shields.io/badge/Catalog-1287%20Devices-3EE08F)](#verified-device-registry)
-[![Tests](https://img.shields.io/badge/xUnit%20Tests-294%2F294%20PASS-22C55E)](#verification)
+[![Tests](https://img.shields.io/badge/xUnit%20Tests-312%2F312%20PASS-22C55E)](#verification)
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/oscarlosu)
 
-> **VortiLuma v2.2.4 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,287 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry with OLED protection**, **MP4/WebM Video Canvas & Multiband Audio**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
+> **VortiLuma v2.3.0 Universal** is a clean-room, free for personal use, cross-platform (Windows & Linux) unified **2D Spatial RGB + Fan Curve Control Studio** built on **.NET 10** and **Avalonia UI 11**. It replaces separate RGB and fan utilities in a single standalone app with **zero third-party copyrighted plugin packs**, **zero unsigned custom kernel drivers**, **1,287 built-in USB devices across 40 protocol families**, **45 SHA-256 verified `registry/` packs**, **225 ARGB component geometries**, **DXGI HDR & PipeWire capture**, **headless `vortiluma-cli` daemon + Linux `udev` rules**, **15 languages (incl. Arabic RTL)**, **1-click Zero-Leak Diagnostics**, **Serial/CDC + 10 LAN Smart-Light protocols + Art-Net + Auto-Discovery**, **OpenRGB v3 & Razer Chroma REST SDK servers**, **PawnIO SMBus Motherboard & RAM**, **NVIDIA NVAPI (incl. Blackwell) + AMD ADL GPU I2C**, **WinUSB/Serial LCD telemetry with OLED protection**, **MP4/WebM Video Canvas & Multiband Audio**, **Wireless Battery telemetry**, and **USB Cooling Hub PWM control**.
 
 ---
 
@@ -34,10 +34,10 @@
 
 ## Download & Install
 
-1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.2.4-win-x64.exe`** (or **`VortiLuma-2.2.4-portable-win-x64.zip`**).
+1. Go to the **[Latest Release](https://github.com/oscarlosu-lab/VortiLuma/releases/latest)** and download **`VortiLuma-Setup-2.3.0-win-x64.exe`** (or **`VortiLuma-2.3.0-portable-win-x64.zip`**).
 2. Verify integrity against **`SHA256SUMS.txt`** (also enforced automatically by the built-in 1-click updater):
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.3.0-win-x64.exe -Algorithm SHA256
    ```
 3. Run the installer — it sets up VortiLuma in `C:\Program Files\VortiLuma`, registers a zero-UAC autostart scheduled task, and guides you through installing the signed **PawnIO** driver (`namazso/PawnIO.Setup`) if needed for motherboard sensors and SMBus RAM/Motherboard RGB.
 
@@ -47,7 +47,7 @@
 
 ## Why VortiLuma?
 
-| | Separate RGB + Fan Apps | **VortiLuma v2.2.4** |
+| | Separate RGB + Fan Apps | **VortiLuma v2.3.0** |
 |---|---|---|
 | Unified 2D RGB Canvas + Fan Curves | No | **Yes (60 FPS Avalonia Studio + 225 Component Geometries)** |
 | Personal Use | Paid tiers / locked FX | **100% Free (Non-Commercial)** |
@@ -55,7 +55,7 @@
 | Native RAM/MB SMBus & GPU I2C | Varies | **Yes (Signed PawnIO + NVIDIA NVAPI Blackwell + AMD ADL I2C)** |
 | LAN, Serial/CDC, & Game SDK Servers | Limited | **Yes (10 LAN + Art-Net/DDP/sACN + OpenRGB v3/Chroma/Webhook)** |
 | Copyright-Clean Hardware Catalog | Proprietary bundles | **1,287 Clean-Room Factual Entries (40 Families / 45 `registry/` Packs)** |
-| Automated Verification | — | **294/294 xUnit Tests + SHA-256 Releases** |
+| Automated Verification | — | **312/312 xUnit Tests + SHA-256 Releases** |
 
 ---
 
@@ -66,8 +66,8 @@
 - **Native Motherboard, RAM SMBus & GPU I2C RGB**:
   - **RAM & Motherboard (`NativeRamRgbBackend` & `NativeMotherboardSmbusBackend`)**: signed **PawnIO** SMBus modules with `GuardedSmbus` (blocking SPD EEPROM, DDR4 WP, and flash saves; ASUS SubVendor + read-only presence guard) for **Corsair Vengeance Pro/SL/Dominator/Titanium (35-byte chunked)**, **ENE Aura (G.Skill/TeamGroup/XPG)**, **Kingston Fury**, **Crucial Ballistix**, **Patriot Viper**, and ASUS SMBus motherboards.
   - **GPU (`NativeGpuRgbBackend`)**: NVIDIA `nvapi64.dll` I2C (incl. Blackwell `0x2B00..0x2FFF`) + AMD `atiadlxx.dll` ADL I2C (`AmdAdlI2cTransport` with ref-counted context & circuit-breaker backoff) across **ASUS, MSI, Gigabyte, EVGA, Zotac, PNY, Palit, Gainward, Colorful, ASRock, Lenovo, Sapphire, PowerColor, and XFX**.
-- **Hardened Fan Curve Studio**: `LibreHardwareMonitorLib 0.9.6` (PawnIO, `IsMemoryEnabled = false`) on Windows + `hwmon` on Linux + **USB Cooling Hub bridge (`UsbFanHubBackend`)**, 7 curve types, per-tick curve memoization, directional asymmetric hysteresis, `AutoTarget` PI anti-windup, 2-tick stall-glitch debounce, FanControl import, `PANIC 100%`, and automatic BIOS/Auto failsafe on exit.
-- **Pro Effects, SDK Servers, Macros & Telemetry**: **Screen Ambience**, **Audio FFT & Bass Pulse**, **Keystroke Ripple** (privacy-safe), **Neon Shift**, **Side to Side**, CS2/Dota 2 GSI (`127.0.0.1:9088`), **OpenRGB SDK v3 (`:6742`)**, **Razer Chroma REST SDK (`:54235`)**, **Local Action Webhook (`:9089`, CSRF & token hardened)**, **Wireless Battery telemetry**, **WinUSB/Serial LCD telemetry** (with 5-layer `FoxuMarsDisplay` coexistence), **Serial/CDC**, **10 LAN Smart-Light protocols + Auto-Discovery**, and **WLED / DDP / E1.31 sACN / Art-Net 4**.
+- **Hardened Fan Curve Studio**: `LibreHardwareMonitorLib 0.9.6` (PawnIO, `IsMemoryEnabled = false`) on Windows + `hwmon` on Linux + **USB Cooling Hub bridge (`UsbFanHubBackend`)**, 8 curve types (including **`Delta`** water-air temperature-difference curves), per-tick curve memoization, directional asymmetric hysteresis, `AutoTarget` PI anti-windup, 2-tick stall-glitch debounce, post-resume power-spike filtering, FanControl import, `PANIC 100%`, and automatic BIOS/Auto failsafe on exit.
+- **Pro Effects, Capture, Headless CLI, 15 Languages & Diagnostics**: **Windows DXGI Desktop Duplication (HDR)** & **Linux PipeWire / `grim`** capture, **Audio FFT & Bass Pulse**, **Keystroke Ripple** (privacy-safe), **Neon Shift**, **Side to Side**, **`vortiluma-cli` headless daemon** + Linux `99-vortiluma.rules` / `systemd`, **15 languages** (incl. Arabic RTL + `EN ↔ System` toggle), **1-click Zero-Leak Diagnostics**, CS2/Dota 2 GSI (`127.0.0.1:9088`), **OpenRGB SDK v3 (`:6742`)**, **Razer Chroma REST SDK (`:54235`)**, **Local Action Webhook (`:9089`, CSRF & token hardened)**, **Wireless Battery telemetry**, **WinUSB/Serial LCD telemetry** (with 5-layer `FoxuMarsDisplay` coexistence), **Serial/CDC**, **10 LAN Smart-Light protocols + Auto-Discovery**, and **WLED / DDP / E1.31 sACN / Art-Net 4**.
 
 ---
 
@@ -81,9 +81,16 @@
 
 ## Verification
 
-- **294/294** automated xUnit tests passing (`dotnet test -c Release`).
+- **312/312** automated xUnit tests passing (`dotnet test -c Release`).
 - Release archives and every `registry/` pack are verified via **SHA-256** (`SHA256SUMS.txt`).
 - Hardware safety policies documented in [SECURITY.md](SECURITY.md).
+
+## 🙏 Credits
+
+- **[FanControl](https://github.com/Rem0o/FanControl.Releases)** (`Rem0o`) — concept inspiration for temperature-difference (`Delta`) fan curves and FanControl curve import compatibility.
+- **[OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB)** — Linux `udev` `hidraw`/`uaccess` rule format conventions and open hardware documentation.
+- **[PawnIO](https://github.com/namazso/PawnIO.Setup)** (`namazso`) — official signed Ring-0 driver and SMBus modules (`PawnIO.Modules`).
+- **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)** and **[HidSharp](https://www.zer7.com/software/hidsharp)** — cross-platform telemetry and HID transport foundations.
 
 ## Special Dedication
 

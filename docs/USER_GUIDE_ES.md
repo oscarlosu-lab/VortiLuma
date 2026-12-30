@@ -1,11 +1,11 @@
-# VortiLuma v2.2.4 Universal — Manual de Uso (ES)
+# VortiLuma v2.3.0 Universal — Manual de Uso (ES)
 
 🌐 **Idioma:** [English](USER_GUIDE_EN.md) | **Español**
 
 ---
 
 ## 1. Visión general y arquitectura
-**VortiLuma v2.2.4 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
+**VortiLuma v2.3.0 Universal** es un estudio unificado *clean-room* y 100 % independiente de **Iluminación RGB Espacial 2D y Control de Ventiladores** para Windows 10/11 (x64) y Linux (x64), desarrollado en **.NET 10 + Avalonia UI 11**, sin paquetes de plugins con copyright de terceros ni drivers kernel propios sin firmar.
 
 - **1.287 dispositivos USB integrados** en **40 familias de protocolo** + **45 packs `registry/` verificados con SHA-256**
 - **225 geometrías ARGB** con coordenadas LED 2D exactas
@@ -16,18 +16,18 @@
 ## 2. Instalación y primer arranque
 
 ### Instalador de Windows (Recomendado)
-1. Descarga `VortiLuma-Setup-2.2.4-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
+1. Descarga `VortiLuma-Setup-2.3.0-win-x64.exe` y `SHA256SUMS.txt` desde [GitHub Releases](https://github.com/oscarlosu-lab/VortiLuma/releases/latest).
 2. Verifica la integridad:
    ```powershell
-   Get-FileHash .\VortiLuma-Setup-2.2.4-win-x64.exe -Algorithm SHA256
+   Get-FileHash .\VortiLuma-Setup-2.3.0-win-x64.exe -Algorithm SHA256
    ```
 3. Ejecuta el instalador (`C:\Program Files\VortiLuma`):
    - Registra una **tarea programada elevada sin avisos UAC** (`VortiLuma_Launch`) para que los sensores PWM de placa y el bus SMBus funcionen automáticamente.
    - Guía la instalación del driver firmado **PawnIO** (`namazso/PawnIO.Setup`) si falta en el sistema.
 
 ### Versión Portable ZIP y Linux
-- **Windows Portable**: descomprime `VortiLuma-2.2.4-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
-- **Linux**: descomprime `VortiLuma-2.2.4-linux-x64.tar.gz`, configura permisos `udev` para `hwmon` / `hidraw` si no ejecutas como root y lanza `./VortiLuma`.
+- **Windows Portable**: descomprime `VortiLuma-2.3.0-portable-win-x64.zip` y ejecuta `VortiLuma.exe` (iniciar como Administrador si necesitas control PWM de placa/SMBus).
+- **Linux**: descomprime `VortiLuma-2.3.0-linux-x64.tar.gz`, instala `packaging/linux/99-vortiluma.rules` (o pulsa **Exportar reglas udev** en **Dispositivos y Drivers**) para acceso `hidraw` sin root y lanza `./VortiLuma` o `./vortiluma-cli`.
 
 ---
 
@@ -61,9 +61,9 @@
 
 ---
 
-## 6. Estudio de Curvas de Ventiladores (7 tipos)
+## 6. Estudio de Curvas de Ventiladores (8 tipos)
 En **Ventiladores** puedes controlar canales de placa, GPU y hubs USB:
-- **7 tipos de curva**:
+- **8 tipos de curva**:
   1. `Graph` (multipunto con interpolación `Linear`, `Smooth`, `Stepped` o `Curved`)
   2. `Linear` (temperatura mín/máx → PWM mín/máx)
   3. `Mix` (`Max`, `Min`, `Average`, `Sum`, `Subtract` — ideal para ventiladores de caja con `Max(CPU, GPU)`)
@@ -71,6 +71,7 @@ En **Ventiladores** puedes controlar canales de placa, GPU y hubs USB:
   5. `Sync` (sigue a otro canal con offset fijo o proporcional)
   6. `Flat` (% constante — ideal para bombas AIO)
   7. `AutoTarget` (controlador PI con anti-windup hacia temperatura objetivo)
+  8. `Delta` (diferencia térmica `primario - referencia` para bucles líquidos/AIO, con temperatura ambiente de respaldo `25 °C` y fail-safe de 10 s ante pérdida de sensor)
 - **Motor endurecido**:
   - **Caché por tick**: las curvas compartidas se evalúan exactamente 1 vez por segundo para que las rampas y los ventiladores duales de GPU vayan sincronizados.
   - **Histéresis direccional asimétrica**: sigue subidas y bajadas continuas sin escalones, filtrando pequeñas oscilaciones.
@@ -101,7 +102,11 @@ En **Dispositivos y Drivers**:
 
 ---
 
-## 9. Solución de problemas
+## 9. Demonio CLI (`vortiluma-cli`), 15 Idiomas y Solución de Problemas
+- **Demonio CLI headless (`vortiluma-cli`)**: ejecutable sin dependencias de UI con `--profile <nombre>`, `--config <ruta>`, `--live`, `--monitor-only` (modo seguro por defecto), `--once`, `--list-devices`, `--diagnose`, `--diagnose-json`, `--export-udev <ruta>`, `--version` y `--help`. Ante `SIGTERM`/`SIGINT` apaga LEDs limpiamente y devuelve todos los ventiladores a BIOS/Auto. Plantilla `systemd`: `packaging/linux/vortiluma-cli.service`.
+- **Modos de captura avanzados (`Ajustes → Avanzado`)**: elige `Auto`, `Dxgi` (HDR con fallback automático a `Gdi`), `Gdi` o `PipeWire` (`pw-record` / `grim` en Linux) para captura de pantalla y audio.
+- **15 idiomas y botón rápido**: traducciones integradas para `en`, `es`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (RTL completo), `ru`, `it`, `id`, `tr` y `pl` con autodetección y botón **`EN ↔ Sistema`** siempre visible.
+- **Diagnóstico 1-clic Zero-Leak**: pulsa **Diagnóstico 1-clic** en **Dispositivos y Drivers** o **Ajustes** (o ejecuta `vortiluma-cli --diagnose` / `--diagnose-json`) para generar un informe Markdown/JSON de solo lectura con seriales enmascarados y sin rutas/IPs/tokens, copiarlo al portapapeles y abrir un issue pre-rellenado en GitHub.
 - **No aparecen sensores PWM de placa o RAM SMBus**: instala **PawnIO** desde **Instalar driver PawnIO firmado** y ejecuta VortiLuma como **Admin**.
 - **Conflictos con otro software RGB**: cierra otras suites RGB/ventiladores para evitar competencia por el mismo bus USB o SMBus.
 - **Registros de depuración**: activa **Modo debug** en **Dispositivos y Drivers** y abre la carpeta de logs.

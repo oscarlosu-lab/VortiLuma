@@ -1,14 +1,14 @@
 # VortiLuma Roadmap
 
-## v2.2.4 (Current — Win32 `READ_CONTROL` ACL Hardening Fix, PawnIO Win32 5 Diagnostics & Full Stability)
+## v2.3.0 (Current — Universal Delta Curves, DXGI/PipeWire Capture, Headless CLI, 15 Languages & 1-Click Diagnostics)
 - 100% clean-room C# native hardware engine with **1,287 factual USB devices** across **40 protocol families** (**45 SHA-256 verified `registry/` packs**) and **225 ARGB component geometries** (zero third-party copyrighted plugins)
-- 4-Wave protocol & resilience hardening across USB cooling hubs, motherboards, GPUs, RAM SMBus, 26 USB peripheral families (incl. strict Logitech HID++ 20B interface selection), `HID LampArray` dynamic batch sizing, `SystemPowerMonitor` (`KernelBase.dll` monotonic interrupt-time sleep/resume + display-off pause), off-UI hardware rescans, clean bounded LED blackout on shutdown/suspend, USB fan sensor-TTL `100 %` thermal fail-safe, and `PathTrustGuard` ACL/SHA-256 hardening (`--harden-install-dir` + 1-click Repair Permissions + pinned PawnIO SMBus module digests)
-- Full Windows + Linux fan & AIO cooling hub control (`LibreHardwareMonitorLib` + PawnIO, Linux `hwmon`, and `UsbFanHubBackend`) with per-tick memoization, directional hysteresis, PI anti-windup, Zero-RPM gate, RPM-true calibration, fan health monitoring, per-node fault backoff, and session-only transient error silencing
-- Native Motherboard & RAM SMBus RGB (PawnIO + `GuardedSmbus`) and multi-vendor NVIDIA NVAPI + AMD ADL (`atiadlxx.dll`) GPU I2C RGB (NVIDIA Blackwell + Sapphire/PowerColor/XFX)
-- Zero-dependency Serial/USB-CDC (`SerialRgbBackend`), 10 LAN Smart-Light protocols + Auto-Discovery + DDP/sACN/Art-Net, loopback `OpenRgbSdkServer` v3, `ChromaRestSdkServer`, `MacroActionEngine` + CSRF-hardened `LocalActionWebhookServer`, live 3-band musical palette (`audio-multiband-zones`), out-of-process `ffmpeg` MP4/WebM canvas video (`video-canvas`), managed VRAM release on minimize/hide, disk-flushed `DebugLog`, Wireless Battery telemetry, WinUSB/Serial `DeviceLcdBackend` telemetry with OLED pixel-shift/dimmer protection and 5-layer `FoxuMarsDisplay` coexistence, bilingual ES/EN UI + User Guides, Intel RST/VMD BSOD guard (`iaStorVD`/`iaStorAC`), LHM `ValuesTimeWindow = TimeSpan.Zero` fix, and **294/294** verified xUnit tests
+- **8 fan curve types** including temperature-difference **`Delta`** curves (water-air delta with ambient fallback and 10 s lost-sensor fail-safe), `LibreHardwareMonitorLib` + PawnIO, Linux `hwmon`, and `UsbFanHubBackend`, plus 5 s post-resume power-spike filtering and `cpu:avg_clock` telemetry
+- Hardware-accelerated **Windows DXGI Desktop Duplication** (HDR tone-mapping + automatic GDI fallback) and **Linux PipeWire / `grim`** screen & audio capture (`SchemaVersion 10`)
+- Standalone headless CLI daemon **`VortiLuma.Cli` (`vortiluma-cli`)** with zero UI dependencies, graceful `SIGTERM`/`SIGINT` blackout + BIOS fan restore, `packaging/linux/vortiluma-cli.service`, deterministic `packaging/linux/99-vortiluma.rules`, and 1-click **Export udev Rules**
+- **Zero-ghost-window tray startup** (`StartupWindowPolicy`) eliminating the floating minimized titlebar above the Windows taskbar, plus Wayland tray resilience
+- **Global 15-language i18n** (incl. Arabic RTL + `EN ↔ System` quick toggle), **1-click Zero-Leak Diagnostics** (Markdown/JSON + GitHub Issue link), and **312/312** verified xUnit tests
 
-## v2.3.0 (Planned)
-- Temperature-difference curves (water-air delta for custom loops and AIOs)
-- DXGI Desktop Duplication & PipeWire screen/audio capture for fullscreen HDR Ambilight & Linux live audio
-- CLI headless daemon mode (`vortiluma-cli`) for server/headless rigs
-- Expanded Linux `hidraw` & Wayland tray integration
+## v2.4.0 (Planned)
+- Community hardware fingerprint packs and expanded Linux `hidraw` / Wayland integration
+- Optional remote CLI status & profile switching over authenticated loopback/local IPC
+- Expanded per-device calibration presets and custom effect marketplace curation
